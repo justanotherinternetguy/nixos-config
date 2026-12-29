@@ -1,0 +1,288 @@
+/* ══════════════════════════════════════════════════════════════════
+   Minimalist Dark + #8941AD Purple Rice — Firefox userChrome.css
+   Designed for vertical tabs (Sidebery) with sharp 0px geometry.
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --rice-bg:        #0f0f0f;
+  --rice-bg-alt:    #141218;
+  --rice-surface:   #1a181e;
+  --rice-hover:     #24202b;
+  --rice-border:    #2c2635;
+  --rice-border-hi: #3f364d;
+  --rice-accent:    #8941AD;
+  --rice-accent-hi: #a865cc;
+  --rice-fg:        #efedf2;
+  --rice-fg-muted:  #9b94a8;
+
+  --toolbar-bgcolor: var(--rice-bg) !important;
+  --toolbar-color: var(--rice-fg) !important;
+  --toolbar-field-background-color: var(--rice-surface) !important;
+  --toolbar-field-color: var(--rice-fg) !important;
+  --toolbar-field-border-color: var(--rice-border) !important;
+  --toolbar-field-focus-background-color: var(--rice-bg-alt) !important;
+  --toolbar-field-focus-color: var(--rice-fg) !important;
+  --toolbar-field-focus-border-color: var(--rice-accent) !important;
+  --lwt-accent-color: var(--rice-bg) !important;
+  --lwt-text-color: var(--rice-fg) !important;
+  --arrowpanel-background: var(--rice-surface) !important;
+  --arrowpanel-color: var(--rice-fg) !important;
+  --arrowpanel-border-color: var(--rice-border-hi) !important;
+  --panel-background: var(--rice-surface) !important;
+  --panel-color: var(--rice-fg) !important;
+  --panel-border-color: var(--rice-border-hi) !important;
+  --autocomplete-popup-background: var(--rice-surface) !important;
+  --autocomplete-popup-highlight-background: rgba(137, 65, 173, 0.28) !important;
+  --autocomplete-popup-highlight-color: #fcfbff !important;
+  --urlbar-box-bgcolor: var(--rice-hover) !important;
+  --urlbar-box-focus-bgcolor: var(--rice-hover) !important;
+  --focus-outline-color: var(--rice-accent) !important;
+  --toolbarbutton-hover-background: var(--rice-hover) !important;
+  --toolbarbutton-active-background: rgba(137, 65, 173, 0.32) !important;
+  --sidebar-background-color: var(--rice-bg) !important;
+  --sidebar-text-color: var(--rice-fg) !important;
+  --sidebar-border-color: var(--rice-border) !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+}
+
+/* Sharp corners + Nerd Font everywhere */
+* {
+  border-radius: 0px !important;
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
+
+/* Hide horizontal tab strip (using Sidebery vertical tabs) */
+#TabsToolbar {
+  display: none !important;
+}
+
+/* Clean, unified top chrome */
+#navigator-toolbox {
+  background-color: var(--rice-bg) !important;
+  border-bottom: 1px solid var(--rice-border) !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  background-color: var(--rice-bg) !important;
+  color: var(--rice-fg) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 8px !important;
+  min-height: 40px !important;
+}
+
+/* Bookmarks toolbar (when shown) */
+#PersonalToolbar {
+  background-color: var(--rice-bg) !important;
+  color: var(--rice-fg-muted) !important;
+  border-top: 1px solid var(--rice-border) !important;
+  padding: 2px 8px !important;
+}
+
+#PersonalToolbar .bookmark-item {
+  color: var(--rice-fg-muted) !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+#PersonalToolbar .bookmark-item:hover {
+  background-color: var(--rice-hover) !important;
+  color: var(--rice-fg) !important;
+}
+
+/* URL Bar — flat dark surface with crisp purple focus border */
+#urlbar {
+  font-size: 13px !important;
+  color: var(--rice-fg) !important;
+}
+
+#urlbar-background {
+  background-color: var(--rice-surface) !important;
+  border: 1px solid var(--rice-border) !important;
+  box-shadow: none !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+
+#urlbar:hover > #urlbar-background {
+  border-color: var(--rice-border-hi) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  background-color: var(--rice-bg-alt) !important;
+  border: 1px solid var(--rice-accent) !important;
+  box-shadow: 0 0 0 1px rgba(137, 65, 173, 0.25) !important;
+}
+
+/* URL Bar dropdown */
+.urlbarView {
+  background-color: var(--rice-surface) !important;
+  border-top: 1px solid var(--rice-border) !important;
+}
+
+.urlbarView-row {
+  border-left: 2px solid transparent !important;
+}
+
+.urlbarView-row[selected],
+.urlbarView-row:hover {
+  background-color: rgba(137, 65, 173, 0.22) !important;
+  border-left-color: var(--rice-accent) !important;
+}
+
+.urlbarView-url {
+  color: var(--rice-accent-hi) !important;
+}
+
+/* Hide noisy URL bar elements until hovered */
+#tracking-protection-icon-container {
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+#urlbar:hover #tracking-protection-icon-container,
+#urlbar[focused="true"] #tracking-protection-icon-container {
+  opacity: 1;
+}
+
+/* Toolbar buttons */
+#nav-bar toolbarbutton {
+  color: var(--rice-fg) !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+#nav-bar toolbarbutton:hover > .toolbarbutton-icon,
+#nav-bar toolbarbutton:hover > .toolbarbutton-badge-stack {
+  background-color: var(--rice-hover) !important;
+}
+
+#nav-bar toolbarbutton[open="true"] > .toolbarbutton-icon,
+#nav-bar toolbarbutton[open="true"] > .toolbarbutton-badge-stack,
+#nav-bar toolbarbutton[checked="true"] > .toolbarbutton-icon,
+#nav-bar toolbarbutton[checked="true"] > .toolbarbutton-badge-stack {
+  background-color: rgba(137, 65, 173, 0.30) !important;
+  fill: #fcfbff !important;
+}
+
+/* Clean, borderless sidebar for Sidebery */
+#sidebar-panel-header,
+#sidebar-header {
+  display: none !important;
+}
+
+#sidebar-box {
+  background-color: var(--rice-bg) !important;
+  border-right: 1px solid var(--rice-border) !important;
+  padding-inline-start: 0px !important;
+  box-shadow: none !important;
+}
+
+#sidebar-splitter {
+  width: 3px !important;
+  border: none !important;
+  background-color: transparent !important;
+  transition: background-color 150ms ease !important;
+}
+
+#sidebar-splitter:hover {
+  background-color: var(--rice-accent) !important;
+}
+
+/* Context menus & popups */
+menupopup,
+panel {
+  --panel-background: var(--rice-surface) !important;
+  --panel-color: var(--rice-fg) !important;
+  --panel-border-color: var(--rice-border-hi) !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"] {
+  background-color: rgba(137, 65, 173, 0.28) !important;
+  color: #fcfbff !important;
+}
+
+menuseparator {
+  border-color: var(--rice-border) !important;
+}
+
+/* Status link preview (bottom-left) */
+#statuspanel-label {
+  background-color: var(--rice-surface) !important;
+  color: var(--rice-fg-muted) !important;
+  border: 1px solid var(--rice-border) !important;
+  border-left: 2px solid var(--rice-accent) !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+}
+
+/* Find bar */
+findbar {
+  background-color: var(--rice-bg-alt) !important;
+  color: var(--rice-fg) !important;
+  border-top: 1px solid var(--rice-border) !important;
+}
+
+.findbar-textbox {
+  background-color: var(--rice-surface) !important;
+  color: var(--rice-fg) !important;
+  border: 1px solid var(--rice-border) !important;
+}
+
+.findbar-textbox:focus {
+  border-color: var(--rice-accent) !important;
+}
+
+/* Subtle content area background while loading */
+#tabbrowser-tabpanels,
+browser[type="content-primary"],
+browser[type="content"] {
+  background-color: var(--rice-bg) !important;
+}
+
+/* Sidebar styling patch */
+#sidebar-main,
+sidebar-main {
+  background-color: var(--rice-bg-alt) !important;
+  color: var(--rice-fg-muted) !important;
+  border-right: 1px solid var(--rice-border) !important;
+  box-shadow: none !important;
+}
+
+#sidebar-main toolbarbutton,
+sidebar-main button,
+sidebar-main .tools-and-extensions > moz-button {
+  border-radius: 0px !important;
+  color: var(--rice-fg-muted) !important;
+  --button-background-color-hover: var(--rice-hover) !important;
+  --button-background-color-active: rgba(137, 65, 173, 0.28) !important;
+  --button-text-color: var(--rice-fg-muted) !important;
+  --button-text-color-hover: #fcfbff !important;
+  --icon-color: var(--rice-fg-muted) !important;
+  --icon-color-hover: #fcfbff !important;
+}
+
+sidebar-main moz-button[aria-pressed="true"],
+sidebar-main moz-button[checked="true"],
+#sidebar-main toolbarbutton[checked="true"] {
+  background-color: rgba(137, 65, 173, 0.22) !important;
+  border-left: 2px solid var(--rice-accent) !important;
+  color: #fcfbff !important;
+}
+
+#sidebar-launcher-splitter {
+  width: 1px !important;
+  border: none !important;
+  background-color: var(--rice-border) !important;
+}
+
+#sidebar-box,
+#sidebar {
+  background-color: var(--rice-bg) !important;
+  color: var(--rice-fg) !important;
+}

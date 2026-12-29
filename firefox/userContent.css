@@ -1,0 +1,244 @@
+@-moz-document url-prefix("about:") {
+	body {
+		background-color: #0f0f0f !important;
+		color: #f4decd !important;
+	}
+
+	* {
+		border-radius: 0px !important;
+		font-family: "JetBrainsMono Nerd Font", monospace !important;
+	}
+
+	button:hover, .button:hover {
+		background-color: #8941AD !important;
+		color: #fcfbff !important;
+	}
+
+	* {
+		--text-color:							#efedf2 !important;
+		--color-accent-primary:					light-dark(#8941AD66, #8941AD) !important;
+		--color-accent-secondary:				light-dark(#a865cc66, #a865cc) !important;
+	}
+
+	* {
+		--color-blue-0:  #71b4d6 !important;
+		--color-blue-10: #71b4d6 !important;
+		--color-blue-20: #71b4d6 !important;
+		--color-blue-30: #71b4d6 !important;
+		--color-blue-40: #71b4d6 !important;
+		--color-blue-50: #71b4d6 !important;
+		--color-blue-60: #71b4d6 !important;
+		--color-blue-70: #71b4d6 !important;
+		--color-blue-80: #71b4d6 !important;
+		--color-blue-90: #71b4d6 !important;
+		--color-cyan-0:  #7ec9a3 !important;
+		--color-cyan-10: #7ec9a3 !important;
+		--color-cyan-20: #7ec9a3 !important;
+		--color-cyan-30: #7ec9a3 !important;
+		--color-cyan-40: #7ec9a3 !important;
+		--color-cyan-50: #7ec9a3 !important;
+		--color-cyan-60: #7ec9a3 !important;
+		--color-cyan-70: #7ec9a3 !important;
+		--color-cyan-80: #7ec9a3 !important;
+		--color-cyan-90: #7ec9a3 !important;
+		--color-gray-0:  #fcfbff !important;
+		--color-gray-05: #f7f6fb !important;
+		--color-gray-10: #efedf2 !important;
+		--color-gray-15: #e3e2e7 !important;
+		--color-gray-20: #d6d5da !important;
+		--color-gray-25: #c7c6cb !important;
+		--color-gray-30: #b7b6ba !important;
+		--color-gray-35: #a6a4a9 !important;
+		--color-gray-40: #949297 !important;
+		--color-gray-45: #817f84 !important;
+		--color-gray-50: #67666a !important;
+		--color-gray-55: #515054 !important;
+		--color-gray-60: #3f3e42 !important;
+		--color-gray-65: #312f33 !important;
+		--color-gray-70: #252428 !important;
+		--color-gray-75: #1d1b1f !important;
+		--color-gray-80: #171519 !important;
+		--color-gray-85: #131215 !important;
+		--color-gray-90: #121114 !important;
+		--color-green-0:  #7ec97e !important;
+		--color-green-10: #7ec97e !important;
+		--color-green-20: #7ec97e !important;
+		--color-green-30: #7ec97e !important;
+		--color-green-40: #7ec97e !important;
+		--color-green-50: #7ec97e !important;
+		--color-green-60: #7ec97e !important;
+		--color-green-70: #7ec97e !important;
+		--color-green-80: #7ec97e !important;
+		--color-green-90: #7ec97e !important;
+		--color-orange-0:  #8941AD !important;
+		--color-orange-10: #8941AD !important;
+		--color-orange-20: #8941AD !important;
+		--color-orange-30: #8941AD !important;
+		--color-orange-40: #8941AD !important;
+		--color-orange-50: #8941AD !important;
+		--color-orange-60: #8941AD !important;
+		--color-orange-70: #8941AD !important;
+		--color-orange-80: #8941AD !important;
+		--color-orange-90: #8941AD !important;
+		--color-pink-0:  #8941AD !important;
+		--color-pink-10: #8941AD !important;
+		--color-pink-20: #8941AD !important;
+		--color-pink-30: #8941AD !important;
+		--color-pink-40: #8941AD !important;
+		--color-pink-50: #8941AD !important;
+		--color-pink-60: #8941AD !important;
+		--color-pink-70: #8941AD !important;
+		--color-pink-80: #8941AD !important;
+		--color-pink-90: #8941AD !important;
+		--color-purple-0:  #8941AD !important;
+		--color-purple-10: #8941AD !important;
+		--color-purple-20: #8941AD !important;
+		--color-purple-30: #8941AD !important;
+		--color-purple-40: #8941AD !important;
+		--color-purple-50: #8941AD !important;
+		--color-purple-60: #8941AD !important;
+		--color-purple-70: #8941AD !important;
+		--color-purple-80: #8941AD !important;
+		--color-purple-90: #8941AD !important;
+		--color-red-0:  #f16e65 !important;
+		--color-red-10: #f16e65 !important;
+		--color-red-20: #f16e65 !important;
+		--color-red-30: #f16e65 !important;
+		--color-red-40: #f16e65 !important;
+		--color-red-50: #f16e65 !important;
+		--color-red-60: #f16e65 !important;
+		--color-red-70: #f16e65 !important;
+		--color-red-80: #f16e65 !important;
+		--color-red-90: #f16e65 !important;
+		--color-violet-0:  #8941AD !important;
+		--color-violet-10: #8941AD !important;
+		--color-violet-20: #8941AD !important;
+		--color-violet-30: #8941AD !important;
+		--color-violet-40: #8941AD !important;
+		--color-violet-50: #8941AD !important;
+		--color-violet-60: #8941AD !important;
+		--color-violet-70: #8941AD !important;
+		--color-violet-80: #8941AD !important;
+		--color-violet-90: #8941AD !important;
+		--color-violet-desaturated-0:  #8941AD !important;
+		--color-violet-desaturated-10: #8941AD !important;
+		--color-violet-desaturated-20: #8941AD !important;
+		--color-violet-desaturated-30: #8941AD !important;
+		--color-violet-desaturated-40: #8941AD !important;
+		--color-violet-desaturated-50: #8941AD !important;
+		--color-violet-desaturated-60: #8941AD !important;
+		--color-violet-desaturated-70: #8941AD !important;
+		--color-violet-desaturated-80: #8941AD !important;
+		--color-violet-desaturated-90: #8941AD !important;
+		--color-yellow-0:  #efbf71 !important;
+		--color-yellow-10: #efbf71 !important;
+		--color-yellow-20: #efbf71 !important;
+		--color-yellow-30: #efbf71 !important;
+		--color-yellow-40: #efbf71 !important;
+		--color-yellow-50: #efbf71 !important;
+		--color-yellow-60: #efbf71 !important;
+		--color-yellow-70: #efbf71 !important;
+		--color-yellow-80: #efbf71 !important;
+		--color-yellow-90: #efbf71 !important;
+	}
+
+	* {
+		--background-color-box:					#1a181e !important;
+		--background-color-box-info:			#1a181e !important;
+		--background-color-information:		    #24202b !important;
+		--background-color-canvas:				#0f0f0f !important;
+		--border-color:							#352f3d !important;
+		--border-color-deemphasized:			#352f3d !important;
+		--button-background-color-muted:		#24202b !important;
+		--button-text-color-ghost-disabled:		#888491 !important;
+		--button-border:						2px solid var(--border-color) !important;
+		--table-row-background-color-alternate:	#1a181e !important;
+		--text-color-accent-primary-selected:	var(--text-color) !important;
+	}
+
+	* {
+		--table-background-color:			var(--background-color-box) !important;
+		--table-border-color:				var(--border-color) !important;
+		--table-header-background-color:	var(--color-accent-primary) !important;
+		--table-row-background-color:		var(--background-color-canvas) !important;
+	}
+}
+
+/* Minimal clean New Tab / Home page */
+@-moz-document url("about:newtab"), url("about:home") {
+	body {
+		background-color: #0f0f0f !important;
+		color: #efedf2 !important;
+		--newtab-background-color: #0f0f0f !important;
+		--newtab-background-color-secondary: #1a181e !important;
+		--newtab-text-primary-color: #efedf2 !important;
+		--newtab-primary-action-background: #8941AD !important;
+		--newtab-element-hover-color: #24202b !important;
+	}
+
+	/* Hide clutter: weather, recommended/popular stories, sponsored labels */
+	.weather,
+	.weather-wrapper,
+	.weatherWrapper,
+	.discovery-stream,
+	section[data-section-id="topstories"],
+	section[data-section-id="highlights"],
+	.logo-and-wordmark,
+	.logo-and-wordmark-wrapper,
+	.top-site-outer:has(.sponsored-label) {
+		display: none !important;
+	}
+
+	/* Center the minimal search box & shortcuts vertically */
+	.outer-wrapper {
+		display: flex !important;
+		flex-direction: column !important;
+		justify-content: center !important;
+		min-height: 100vh !important;
+		padding-top: 0 !important;
+		padding-bottom: 8vh !important;
+	}
+
+	/* Sleek dark search bar with #8941AD border instead of a solid orange block */
+	.search-handoff-button,
+	.search-wrapper input {
+		background-color: #1a181e !important;
+		color: #efedf2 !important;
+		border: 1px solid #8941AD !important;
+		box-shadow: none !important;
+	}
+
+	.search-handoff-button .fake-textbox {
+		color: #b7b0c2 !important;
+	}
+
+	.search-handoff-button:hover,
+	.search-wrapper input:focus {
+		border-color: #a865cc !important;
+		background-color: #211c27 !important;
+	}
+
+	/* Clean dark shortcut tiles */
+	.top-site-outer .tile {
+		background-color: #1a181e !important;
+		border: 1px solid #2c2633 !important;
+		box-shadow: none !important;
+	}
+
+	.top-site-outer:hover .tile {
+		border-color: #8941AD !important;
+		background-color: #24202b !important;
+	}
+
+	.personalize-button {
+		background-color: #1a181e !important;
+		border: 1px solid #352f3d !important;
+		color: #b7b0c2 !important;
+	}
+
+	.personalize-button:hover {
+		background-color: #8941AD !important;
+		border-color: #8941AD !important;
+		color: #fcfbff !important;
+	}
+}

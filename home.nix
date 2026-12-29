@@ -35,11 +35,12 @@
   programs.ghostty = {
     enable = true;
     settings = {
-      theme = "pastel-pink-dark";
-      font-size = 13;
+      theme = "wired-violet";
+      font-family = "JetBrainsMono Nerd Font";
+      font-size = 12;
       window-padding-x = 12;
       window-padding-y = 12;
-      background-opacity = 0.95;
+      background-opacity = 0.94;
     };
 
     themes = {
@@ -68,6 +69,20 @@
           "4=#b3c7ff"  "5=#ffb0d9"  "6=#a8e3e6"  "7=#ead0dd"
           "8=#8f7289"  "9=#ffa8bc"  "10=#c8edd0" "11=#ffe6bf"
           "12=#c7d6ff" "13=#ffc6e4" "14=#c0eef0" "15=#fff3f8"
+        ];
+      };
+
+      wired-violet = {
+        background = "0a090d";
+        foreground = "e6dff0";
+        cursor-color = "64b5c4";
+        selection-background = "8941AD";
+        selection-foreground = "fcfbff";
+        palette = [
+          "0=#141219"  "1=#e06c85"  "2=#7ec99b"  "3=#e5c07b"
+          "4=#6b93d6"  "5=#8941AD"  "6=#64b5c4"  "7=#d6cee3"
+          "8=#3f3550"  "9=#f07e96"  "10=#95d8ae" "11=#f0d090"
+          "12=#84aae8" "13=#a865cc" "14=#7cc8d6" "15=#fcfbff"
         ];
       };
     };
@@ -133,14 +148,46 @@
 
   programs.gnome-shell = {
     enable = true;
-    extensions = [ { package = pkgs.gnomeExtensions.appindicator; } ];
+    extensions = [
+      { package = pkgs.gnomeExtensions.appindicator; }
+      { package = pkgs.gnomeExtensions.user-themes; }
+    ];
+  };
+
+  home.file.".local/share/themes/Wired-Lain/gnome-shell/gnome-shell.css".source =
+    ./themes/wired-lain/gnome-shell.css;
+  home.file.".local/share/backgrounds/wired-lain.jpg".source =
+    ./themes/wired-lain/wallpaper.jpg;
+  xdg.configFile."gtk-4.0/gtk.css".source =
+    ./themes/wired-lain/gtk-4.0.css;
+  xdg.configFile."gtk-3.0/gtk.css".source =
+    ./themes/wired-lain/gtk-3.0.css;
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme.override { color = "violet"; };
+    };
   };
 
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-      accent-color = "pink";
+      accent-color = "purple";
+      icon-theme = "Papirus-Dark";
+      monospace-font-name = "JetBrainsMono Nerd Font 10";
+      enable-animations = true;
     };
+    "org/gnome/desktop/background" = {
+      picture-uri = "file:///home/swiftie/.local/share/backgrounds/wired-lain.jpg";
+      picture-uri-dark = "file:///home/swiftie/.local/share/backgrounds/wired-lain.jpg";
+      picture-options = "zoom";
+    };
+    "org/gnome/desktop/screensaver" = {
+      picture-uri = "file:///home/swiftie/.local/share/backgrounds/wired-lain.jpg";
+    };
+    "org/gnome/shell/extensions/user-theme".name = "Wired-Lain";
     "org/gnome/desktop/peripherals/mouse" = {
       accel-profile = "flat";
       speed = -0.5;
@@ -150,6 +197,7 @@
       two-finger-scrolling-enabled = true;
     };
     "org/gnome/desktop/notifications".show-banners = false;
+    "org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
 
     "org/gnome/desktop/session".idle-delay = lib.hm.gvariant.mkUint32 0;
     "org/gnome/settings-daemon/plugins/power" = {

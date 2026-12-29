@@ -97,7 +97,16 @@
     ncdu
     iw
     jdk
+    lshw
+    gnome-tweaks
   ];
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.caskaydia-cove
+    nerd-fonts.iosevka
+    nerd-fonts.fira-code
+  ];
+
   services.gvfs.enable = true;
   services.gnome.sushi.enable = true;
 
@@ -172,6 +181,7 @@
     "org.blender.Blender"
     "net.mullvad.MullvadBrowser"
     "io.gitlab.librewolf-community"
+    "org.mozilla.firefox"
     "com.bitwarden.desktop"
     "org.keepassxc.KeePassXC"
     "com.obsproject.Studio"
@@ -185,6 +195,96 @@
     "org.kde.okular"
     { appId = "net.supercellwx.app"; origin = "supercell-wx"; }
   ];
+
+  system.activationScripts.firefoxFlatpakPolicies = let
+    firefoxPolicies = pkgs.writeText "firefox-policies.json" (builtins.toJSON {
+      policies = {
+        ExtensionSettings = {
+          "uBlock0@raymondhill.net" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+          };
+          "jid1-MnnxcxisBPnSXQ@jetpack" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/privacy-badger17/latest.xpi";
+          };
+          "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+          };
+          "{3c078156-979c-498b-8990-85f7987dd929}" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
+          };
+          "{c0fd9a39-bb96-4d55-a94e-25841d1d674a}" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/lain-animated-theme/latest.xpi";
+          };
+        };
+        FirefoxHome = {
+          Search = true;
+          TopSites = true;
+          SponsoredTopSites = false;
+          Highlights = false;
+          Pocket = false;
+          SponsoredPocket = false;
+          Snippets = false;
+          Locked = true;
+        };
+        Preferences = {
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = {
+            Value = true;
+            Status = "locked";
+          };
+          "browser.newtabpage.activity-stream.showWeather" = {
+            Value = false;
+            Status = "locked";
+          };
+          "browser.newtabpage.activity-stream.showSponsored" = {
+            Value = false;
+            Status = "locked";
+          };
+          "browser.newtabpage.activity-stream.showSponsoredTopSites" = {
+            Value = false;
+            Status = "locked";
+          };
+          "browser.newtabpage.activity-stream.feeds.section.topstories" = {
+            Value = false;
+            Status = "locked";
+          };
+          "font.name.monospace.x-western" = {
+            Value = "JetBrainsMono Nerd Font";
+            Status = "locked";
+          };
+          "font.name.sans-serif.x-western" = {
+            Value = "JetBrainsMono Nerd Font";
+            Status = "locked";
+          };
+          "font.name.serif.x-western" = {
+            Value = "JetBrainsMono Nerd Font";
+            Status = "locked";
+          };
+        };
+      };
+    });
+    userChromeCss = ./firefox/userChrome.css;
+    userContentCss = ./firefox/userContent.css;
+    sideberyCss = ./firefox/sidebery-sidebar.css;
+  in ''
+    install -Dm644 ${firefoxPolicies} /var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable/policies/policies.json
+
+    for profileDir in /home/swiftie/.var/app/org.mozilla.firefox/config/mozilla/firefox/*.default*; do
+      if [ -d "$profileDir" ]; then
+        install -d -o swiftie -g users -m 0755 "$profileDir/chrome"
+        install -o swiftie -g users -m 0644 ${userChromeCss} "$profileDir/chrome/userChrome.css"
+        install -o swiftie -g users -m 0644 ${userContentCss} "$profileDir/chrome/userContent.css"
+      fi
+    done
+
+    if [ -d /home/swiftie/.var/app/org.mozilla.firefox/config ]; then
+      install -o swiftie -g users -m 0644 ${sideberyCss} /home/swiftie/.var/app/org.mozilla.firefox/config/sidebery-sidebar.css
+    fi
+  '';
 
   programs.neovim = {
     enable = true;

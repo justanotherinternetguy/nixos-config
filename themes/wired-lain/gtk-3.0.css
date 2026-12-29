@@ -1,0 +1,53 @@
+/* ══════════════════════════════════════════════════════════════════
+   Wired-Lain (Wired Violet) — GTK3 CSS
+   ══════════════════════════════════════════════════════════════════ */
+
+@define-color theme_bg_color #0f0e13;
+@define-color theme_fg_color #e6dff0;
+@define-color theme_base_color #0a090d;
+@define-color theme_text_color #e6dff0;
+@define-color theme_selected_bg_color #8941AD;
+@define-color theme_selected_fg_color #fcfbff;
+@define-color borders #2c2635;
+@define-color unfocused_borders #231e2c;
+
+window,
+headerbar,
+button,
+entry,
+popover,
+menu,
+menuitem,
+treeview,
+notebook,
+scrollbar slider {
+  border-radius: 0px;
+}
+
+headerbar {
+  background-color: #0f0e13;
+  color: #e6dff0;
+  border-bottom: 1px solid #2c2635;
+  box-shadow: none;
+}
+
+menu,
+popover {
+  background-color: #141219;
+  color: #e6dff0;
+  border: 1px solid #2c2635;
+}
+
+menuitem:hover {
+  background-color: rgba(137, 65, 173, 0.28);
+  color: #fcfbff;
+}
+
+entry:focus {
+  border-color: #8941AD;
+}
+
+*:selected {
+  background-color: rgba(137, 65, 173, 0.42);
+  color: #fcfbff;
+}
