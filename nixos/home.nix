@@ -129,6 +129,7 @@
 
   programs.opencode.enable = true;
   programs.pi-coding-agent.enable = true;
+  programs.claude-code.enable = true;
 
   # dropbox
   systemd.user.services.dropbox = {

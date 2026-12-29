@@ -172,6 +172,7 @@
   ];
   services.flatpak.packages = [
     "org.inkscape.Inkscape"
+    "org.vinegarhq.Sober"
     "us.zoom.Zoom"
     "org.videolan.VLC"
     "org.gimp.GIMP"
@@ -219,6 +220,10 @@
           "{c0fd9a39-bb96-4d55-a94e-25841d1d674a}" = {
             installation_mode = "force_installed";
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/lain-animated-theme/latest.xpi";
+          };
+          "sponsorBlock@ajay.app" = {
+            installation_mode = "force_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
           };
         };
         FirefoxHome = {
