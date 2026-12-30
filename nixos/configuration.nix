@@ -14,6 +14,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   services.logind.settings.Login.HandleLidSwitch = "ignore";
   services.fwupd.enable = true;
+  nix.settings.warn-dirty = false;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -193,6 +194,8 @@
     "io.gitlab.librewolf-community"
     "org.mozilla.firefox"
     "com.bitwarden.desktop"
+    "com.google.Chrome"
+    "com.github.tchx84.Flatseal"
     "org.keepassxc.KeePassXC"
     "com.obsproject.Studio"
     "com.spotify.Client"

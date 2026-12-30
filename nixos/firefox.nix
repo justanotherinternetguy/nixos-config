@@ -15,6 +15,7 @@ let
   sidebery = "{3c078156-979c-498b-8990-85f7987dd929}";
   bitwarden = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
   lainTheme = "{c0fd9a39-bb96-4d55-a94e-25841d1d674a}";
+  buster = "{e58d3966-3d76-4cd9-8552-1582fbc800c1}";
 
   policies = {
     ExtensionSettings = {
@@ -27,6 +28,8 @@ let
       "@testpilot-containers" = amo "multi-account-containers";
       "clipper@obsidian.md" = amo "web-clipper-obsidian";
       "CookieAutoDelete@kennydo.com" = amo "cookie-autodelete";
+      "extension@one-tab.com" = amo "onetab";
+      "${buster}" = amo "buster-captcha-solver";
     };
 
     FirefoxHome = {

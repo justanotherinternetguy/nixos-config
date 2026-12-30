@@ -114,6 +114,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases.cat = "bat --paging=never";
+    shellAliases.rebuild = "nixos-rebuild switch --sudo --flake ~/nixos-config/nixos#nixos";
 
 
     initContent = lib.mkOrder 600 ''
