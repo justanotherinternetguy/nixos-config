@@ -22,11 +22,10 @@
   networking.networkmanager.dispatcherScripts = [
     {
       type = "pre-up";
-      source = pkgs.writeShellScriptBin "wifi-powersave-off"
+      source = pkgs.writeShellScript "wifi-powersave-off"
         ''
-          #!/bin/sh
-          IW=/run/current-system/sw/bin/iw
-          for iface in $($IW dev 2>/dev/null | awk '/Interface/ {print $2}'); do
+          IW=${pkgs.iw}/bin/iw
+          for iface in $($IW dev 2>/dev/null | ${pkgs.gawk}/bin/awk '/Interface/ {print $2}'); do
             $IW dev "$iface" set power_save off 2>/dev/null
           done
           # Set US regulatory domain for correct channel/power limits
