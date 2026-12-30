@@ -1,4 +1,5 @@
-@-moz-document url-prefix("about:") {
+/* Skip about:blank and about:srcdoc: websites use those for their own iframes */
+@-moz-document regexp("about:(?!blank|srcdoc).*") {
 	body {
 		background-color: #0f0f0f !important;
 		color: #f4decd !important;

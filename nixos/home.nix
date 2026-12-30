@@ -1,6 +1,8 @@
 { config, pkgs, lib, inputs, ... }:
 
 {
+  imports = [ ./zed.nix ];
+
   home.packages = with pkgs; [
     kitty
     fastfetch
@@ -9,7 +11,6 @@
     btop
     wl-clipboard
     python3Packages.huggingface-hub # hf cli
-    zed-editor
     texliveFull
     texlab
     (inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity.override {
