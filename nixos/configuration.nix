@@ -3,7 +3,6 @@
 {
   imports =
     [
-      ./hardware-configuration.nix
       ./security.nix
       ./performance.nix
       ./firefox.nix
@@ -17,8 +16,6 @@
   nix.settings.warn-dirty = false;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  networking.hostName = "nixos";
 
   networking.networkmanager.enable = true;
   networking.networkmanager.dispatcherScripts = [
@@ -52,7 +49,6 @@
       SOUND_POWER_SAVE_ON_AC = 0;
       RUNTIME_PM_ON_AC = "on";
       WIFI_PWR_ON_AC = "off";
-      AMDGPU_ABM_LEVEL_ON_AC = 0;
     };
   };
 
@@ -71,10 +67,6 @@
     LC_TELEPHONE = "en_US.UTF-8";
     LC_TIME = "en_US.UTF-8";
   };
-
-  boot.extraModprobeConfig = ''
-    options snd-hda-intel model=,alc2xx-fixup-headset-mic
-  '';
 
   programs.git.enable = true;
 
@@ -109,7 +101,7 @@
     jdk
     lshw
     gnome-tweaks
-    plocate
+    ffmpeg
   ];
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
@@ -149,13 +141,9 @@
     users.swiftie = import ./home.nix;
   };
 
-  services.udev.extraHwdb = ''
-    evdev:input:b0018v1025p174B*
-     KEYBOARD_KEY_700f1=reserved
-  '';
-
   services.openssh.enable = false;
   services.udisks2.enable = true;
+  services.locate.enable = true; # plocate, with its group, setgid wrapper and daily updatedb
 
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
@@ -186,6 +174,7 @@
     "us.zoom.Zoom"
     "org.videolan.VLC"
     "org.gimp.GIMP"
+    "org.vinegarhq.Sober"
     "org.kde.krita"
     "com.valvesoftware.Steam"
     "com.github.wwmm.easyeffects"
@@ -206,8 +195,33 @@
     "com.discordapp.Discord"
     "md.obsidian.Obsidian"
     "org.kde.okular"
+    "com.orcaslicer.OrcaSlicer"
     { appId = "net.supercellwx.app"; origin = "supercell-wx"; }
   ];
+
+  # nix-flatpak uninstalls apps removed from the list above but keeps their data.
+  # Once it succeeds, delete ~/.var/app/<id> for every app that is neither
+  # declared above nor installed (system-wide or per-user). This is permanent.
+  systemd.services.flatpak-managed-install.serviceConfig.ExecStartPost =
+    let
+      declared = pkgs.writeText "flatpak-declared-apps" (
+        pkgs.lib.concatMapStrings (p: "${toString p.appId}\n") config.services.flatpak.packages
+      );
+      cleanup = pkgs.writeShellScript "flatpak-delete-orphaned-data" ''
+        home=/home/swiftie
+        [ -d /var/lib/flatpak/app ] || exit 0
+        for dir in "$home"/.var/app/*; do
+          [ -d "$dir" ] || continue
+          id=''${dir##*/}
+          [ -e "/var/lib/flatpak/app/$id" ] && continue
+          [ -e "$home/.local/share/flatpak/app/$id" ] && continue
+          ${pkgs.gnugrep}/bin/grep -qxF -- "$id" ${declared} && continue
+          echo "Deleting data of uninstalled flatpak $id"
+          ${pkgs.coreutils}/bin/rm -rf -- "$dir" || echo "WARNING: could not fully delete $dir"
+        done
+      '';
+    in
+    "${pkgs.util-linux}/bin/runuser -u swiftie -- ${cleanup}";
 
   programs.neovim = {
     enable = true;

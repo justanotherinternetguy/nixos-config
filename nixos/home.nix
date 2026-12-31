@@ -1,13 +1,59 @@
 { config, pkgs, lib, inputs, ... }:
 
+let
+  # Blood toolchain (https://blood-lang.org), prebuilt release. To update, bump
+  # `version` and set `hash` from: nix store prefetch-file <url>
+  blood = pkgs.callPackage (
+    { lib, stdenv, fetchurl, autoPatchelfHook, makeWrapper, clang, lld }:
+
+    stdenv.mkDerivation (finalAttrs: {
+      pname = "blood";
+      version = "0.0.27";
+
+      src = fetchurl {
+        url = "https://github.com/anomalyco/blood/releases/download/v${finalAttrs.version}/blood-${finalAttrs.version}-linux-x86_64.tar.gz";
+        hash = "sha256-z47YQkt6a/KEJcNGS6n01MAFvQo8QkoU32Euzg4oh4o=";
+      };
+      sourceRoot = ".";
+
+      nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+      dontStrip = true;
+
+      # blood finds std-store/ beside its own executable, so keep the layout together
+      installPhase = ''
+        runHook preInstall
+        mkdir -p $out/lib/blood $out/bin
+        cp -r blood blood-dev std-store share LICENSE $out/lib/blood/
+        for b in blood blood-dev; do
+          makeWrapper $out/lib/blood/$b $out/bin/$b \
+            --suffix PATH : ${lib.makeBinPath [ clang lld ]}
+        done
+        runHook postInstall
+      '';
+
+      meta = {
+        homepage = "https://blood-lang.org";
+        license = lib.licenses.mit;
+        platforms = [ "x86_64-linux" ];
+        mainProgram = "blood";
+      };
+    })
+  ) { };
+in
 {
-  imports = [ ./zed.nix ];
+  imports = [
+    ../home/dev.nix
+    ./zed.nix
+    ../home/vscodium.nix
+    ../home/fusion360.nix
+  ];
 
   home.packages = with pkgs; [
     kitty
     fastfetch
     kdePackages.kate
     dropbox-cli
+    blood
     btop
     wl-clipboard
     python3Packages.huggingface-hub # hf cli
@@ -114,7 +160,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases.cat = "bat --paging=never";
-    shellAliases.rebuild = "nixos-rebuild switch --sudo --flake ~/nixos-config/nixos#nixos";
+    shellAliases.rebuild = "nixos-rebuild switch --sudo --flake ~/nixos-config/nixos";
 
 
     initContent = lib.mkOrder 600 ''

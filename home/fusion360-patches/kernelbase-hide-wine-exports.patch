@@ -1,0 +1,201 @@
+Hide ntdll's wine_* exports from modules listed in the registry.
+
+Several Autodesk modules look up wine_get_version in ntdll and, when they find
+it, switch to code paths meant for a native Linux host that drives them
+remotely. Fusion's drawing engine then talks through FIFOs under Z:\tmp and
+waits for a --myPid that nothing passes:
+
+  AcIpc_2_x64.dll      [ChannelMgr] ERROR: Failed to create main channel!
+                       [FIFO IPC InPipe] ERROR: Failed to open read FIFO
+  AcFusionService.crx  plotter directory Z:/tmp/Neutron/FusionFileOutput/Plotters
+
+"Fusion Drawings cannot launch", creating a drawing never finishes and PDF
+export produces no file (issue #22). Hiding Wine from the whole process is not
+an option, Fusion also loads Qt WebEngine, libcurl and others that check for
+Wine on purpose.
+
+GetProcAddress in kernelbase and kernel32 now passes its caller's return address
+to get_proc_address(). A wine_* export of ntdll is not found (NULL,
+ERROR_PROC_NOT_FOUND, as on Windows) when the calling module's file name is a
+value under HKCU\Software\Wine\HideWineExports. Without such values nothing
+changes. The installer adds AcIpc_2_x64.dll and AcFusionService.crx.
+
+Tested with Fusion build 39e8a3d5 under Wine 11.17: without the values,
+DrawingManager.createDrawing() hangs on the FIFO channel; with them, the drawing
+is created in 28 s, opens, and exports a 161 kB PDF. The FusionDoc registry
+keys from the issue are not needed: the engine's own virtual registry
+(AcWinRegistryRedirect) works once the IPC does.
+
+--- a/dlls/kernel32/module.c
++++ b/dlls/kernel32/module.c
+@@ -39,6 +39,40 @@
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(module);
+ 
++/* Some applications switch to code paths for a native Linux host as soon as they find Wine's
++ * exports in ntdll, e.g. Autodesk Fusion's drawing engine, which then waits for FIFOs that
++ * nothing creates. Modules listed as values under HKCU\Software\Wine\HideWineExports do not
++ * get ntdll's wine_* exports and take their Windows code paths. */
++static BOOL hide_wine_export( HMODULE module, LPCSTR function, void *caller )
++{
++    static const WCHAR keyW[] = L"Software\\Wine\\HideWineExports";
++    char buffer[sizeof(KEY_VALUE_PARTIAL_INFORMATION) + 16];
++    LDR_DATA_TABLE_ENTRY *ldr;
++    OBJECT_ATTRIBUTES attr;
++    UNICODE_STRING name;
++    HANDLE root, key;
++    NTSTATUS status;
++    BOOL ret = FALSE;
++    DWORD size;
++
++    if (!((ULONG_PTR)function >> 16) || strncmp( function, "wine_", 5 )) return FALSE;
++    if (module != GetModuleHandleW( L"ntdll.dll" )) return FALSE;
++    if (!caller || LdrFindEntryForAddress( caller, &ldr )) return FALSE;
++    if (RtlOpenCurrentUser( KEY_READ, &root )) return FALSE;
++    RtlInitUnicodeString( &name, keyW );
++    InitializeObjectAttributes( &attr, &name, OBJ_CASE_INSENSITIVE, root, NULL );
++    if (!NtOpenKey( &key, KEY_QUERY_VALUE, &attr ))
++    {
++        status = NtQueryValueKey( key, &ldr->BaseDllName, KeyValuePartialInformation, buffer, sizeof(buffer), &size );
++        ret = !status || status == STATUS_BUFFER_OVERFLOW;
++        NtClose( key );
++    }
++    NtClose( root );
++    if (ret) TRACE( "hiding %s from %s\n", debugstr_a(function),
++                    debugstr_wn( ldr->BaseDllName.Buffer, ldr->BaseDllName.Length / sizeof(WCHAR) ) );
++    return ret;
++}
++
+ 
+ /****************************************************************************
+  *              GetDllDirectoryA   (KERNEL32.@)
+@@ -274,12 +308,18 @@ BOOL WINAPI GetBinaryTypeA( LPCSTR lpApplicationName, LPDWORD lpBinaryType )
+  *  Success: A pointer to the symbol in the process address space.
+  *  Failure: NULL. Use GetLastError() to determine the cause.
+  */
+-FARPROC get_proc_address( HMODULE hModule, LPCSTR function )
++FARPROC get_proc_address( HMODULE hModule, LPCSTR function, void *caller )
+ {
+     FARPROC     fp;
+ 
+     if (!hModule) hModule = NtCurrentTeb()->Peb->ImageBaseAddress;
+ 
++    if (hide_wine_export( hModule, function, caller ))
++    {
++        SetLastError( ERROR_PROC_NOT_FOUND );
++        return NULL;
++    }
++
+     if ((ULONG_PTR)function >> 16)
+     {
+         ANSI_STRING     str;
+@@ -312,6 +352,7 @@ FARPROC WINAPI __attribute__((naked)) GetProcAddress( HMODULE module, LPCSTR fun
+          ".seh_endprologue\n\t"
+          "stp d0, d1, [sp, #16]\n\t"
+          "stp d2, d3, [sp, #32]\n\t"
++         "mov x2, x30\n\t"
+          "bl \"#get_proc_address\"\n\t"
+          "ldp d0, d1, [sp, #16]\n\t"
+          "ldp d2, d3, [sp, #32]\n\t"
+@@ -336,6 +377,7 @@ __ASM_GLOBAL_FUNC( GetProcAddress,
+                    "movaps %xmm1,0x30(%rsp)\n\t"
+                    "movaps %xmm2,0x40(%rsp)\n\t"
+                    "movaps %xmm3,0x50(%rsp)\n\t"
++                   "movq 8(%rbp),%r8\n\t"  /* the caller, see hide_wine_export() */
+                    "call " __ASM_NAME("get_proc_address") "\n\t"
+                    "movaps 0x50(%rsp), %xmm3\n\t"
+                    "movaps 0x40(%rsp), %xmm2\n\t"
+@@ -351,7 +393,7 @@ __ASM_GLOBAL_FUNC( GetProcAddress,
+ 
+ FARPROC WINAPI GetProcAddress( HMODULE module, LPCSTR function )
+ {
+-    return get_proc_address( module, function );
++    return get_proc_address( module, function, __builtin_return_address(0) );
+ }
+ 
+ #endif /* __x86_64__ */
+--- a/dlls/kernelbase/loader.c
++++ b/dlls/kernelbase/loader.c
+@@ -60,16 +60,56 @@ static CRITICAL_SECTION exclusive_datafile_list_section = { &critsect_debug, -1,
+  ***********************************************************************/
+ 
+ 
++/* Some applications switch to code paths for a native Linux host as soon as they find Wine's
++ * exports in ntdll, e.g. Autodesk Fusion's drawing engine, which then waits for FIFOs that
++ * nothing creates. Modules listed as values under HKCU\Software\Wine\HideWineExports do not
++ * get ntdll's wine_* exports and take their Windows code paths. */
++static BOOL hide_wine_export( HMODULE module, LPCSTR function, void *caller )
++{
++    static const WCHAR keyW[] = L"Software\\Wine\\HideWineExports";
++    char buffer[sizeof(KEY_VALUE_PARTIAL_INFORMATION) + 16];
++    LDR_DATA_TABLE_ENTRY *ldr;
++    OBJECT_ATTRIBUTES attr;
++    UNICODE_STRING name;
++    HANDLE root, key;
++    NTSTATUS status;
++    BOOL ret = FALSE;
++    DWORD size;
++
++    if (!((ULONG_PTR)function >> 16) || strncmp( function, "wine_", 5 )) return FALSE;
++    if (module != GetModuleHandleW( L"ntdll.dll" )) return FALSE;
++    if (!caller || LdrFindEntryForAddress( caller, &ldr )) return FALSE;
++    if (RtlOpenCurrentUser( KEY_READ, &root )) return FALSE;
++    RtlInitUnicodeString( &name, keyW );
++    InitializeObjectAttributes( &attr, &name, OBJ_CASE_INSENSITIVE, root, NULL );
++    if (!NtOpenKey( &key, KEY_QUERY_VALUE, &attr ))
++    {
++        status = NtQueryValueKey( key, &ldr->BaseDllName, KeyValuePartialInformation, buffer, sizeof(buffer), &size );
++        ret = !status || status == STATUS_BUFFER_OVERFLOW;
++        NtClose( key );
++    }
++    NtClose( root );
++    if (ret) TRACE( "hiding %s from %s\n", debugstr_a(function),
++                    debugstr_wn( ldr->BaseDllName.Buffer, ldr->BaseDllName.Length / sizeof(WCHAR) ) );
++    return ret;
++}
++
+ /******************************************************************
+  *      get_proc_address
+  */
+-FARPROC WINAPI get_proc_address( HMODULE module, LPCSTR function )
++FARPROC WINAPI get_proc_address( HMODULE module, LPCSTR function, void *caller )
+ {
+     FARPROC proc;
+     ANSI_STRING str;
+ 
+     if (!module) module = NtCurrentTeb()->Peb->ImageBaseAddress;
+ 
++    if (hide_wine_export( module, function, caller ))
++    {
++        SetLastError( ERROR_PROC_NOT_FOUND );
++        return NULL;
++    }
++
+     if ((ULONG_PTR)function >> 16)
+     {
+         RtlInitAnsiString( &str, function );
+@@ -458,6 +498,7 @@ FARPROC WINAPI __attribute__((naked)) GetProcAddress( HMODULE module, LPCSTR fun
+          ".seh_endprologue\n\t"
+          "stp d0, d1, [sp, #16]\n\t"
+          "stp d2, d3, [sp, #32]\n\t"
++         "mov x2, x30\n\t"
+          "bl \"#get_proc_address\"\n\t"
+          "ldp d0, d1, [sp, #16]\n\t"
+          "ldp d2, d3, [sp, #32]\n\t"
+@@ -482,6 +523,7 @@ __ASM_GLOBAL_FUNC( GetProcAddress,
+                    "movaps %xmm1,0x30(%rsp)\n\t"
+                    "movaps %xmm2,0x40(%rsp)\n\t"
+                    "movaps %xmm3,0x50(%rsp)\n\t"
++                   "movq 8(%rbp),%r8\n\t"  /* the caller, see hide_wine_export() */
+                    "call " __ASM_NAME("get_proc_address") "\n\t"
+                    "movaps 0x50(%rsp), %xmm3\n\t"
+                    "movaps 0x40(%rsp), %xmm2\n\t"
+@@ -497,7 +539,7 @@ __ASM_GLOBAL_FUNC( GetProcAddress,
+ 
+ FARPROC WINAPI DECLSPEC_HOTPATCH GetProcAddress( HMODULE module, LPCSTR function )
+ {
+-    return get_proc_address( module, function );
++    return get_proc_address( module, function, __builtin_return_address(0) );
+ }
+ 
+ #endif /* __x86_64__ */

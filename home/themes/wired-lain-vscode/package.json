@@ -1,0 +1,13 @@
+{
+  "name": "wired-lain",
+  "displayName": "Wired Lain",
+  "publisher": "swiftie",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Wired Lain", "uiTheme": "vs-dark", "path": "./wired-lain.json" }
+    ]
+  }
+}

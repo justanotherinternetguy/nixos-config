@@ -15,10 +15,6 @@
     "vm.page-cluster" = 0;
   };
 
-  fileSystems."/".options = [ "noatime" "compress=zstd:1" ];
-  fileSystems."/home".options = [ "noatime" "compress=zstd:1" ];
-  fileSystems."/nix".options = [ "noatime" "compress=zstd:1" ];
-
   services.gnome.localsearch.enable = false;
 
   boot.loader.timeout = 1;

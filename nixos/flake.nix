@@ -16,14 +16,23 @@
   };
 
   outputs = { self, nixpkgs, nix-flatpak, home-manager, ... }@inputs:
-  {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  let
+    # Everything shared lives in configuration.nix; per-machine bits in ../hosts
+    mkHost = host: nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
-	./configuration.nix
+        ./configuration.nix
+        host
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
       ];
+    };
+  in
+  {
+    # Names match each machine's hostname, so `rebuild` picks the right one.
+    nixosConfigurations = {
+      nixos = mkHost ../hosts/swift;
+      legion = mkHost ../hosts/legion;
     };
   };
 }

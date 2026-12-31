@@ -7,6 +7,14 @@
 # Extension ids: https://zed.dev/extensions
 let
   codelldb = pkgs.vscode-extensions.vadimcn.vscode-lldb;
+
+  # Uses the project's own Prettier and config if it has one, otherwise a copy
+  # Zed downloads (with the Astro plugin)
+  prettier = {
+    formatter = "prettier";
+    prettier.allowed = true;
+    format_on_save = "on";
+  };
 in
 {
   programs.zed-editor = {
@@ -71,6 +79,15 @@ in
             arguments = [ ];
           };
         };
+
+        HTML = prettier;
+        CSS = prettier;
+        JavaScript = prettier;
+        TypeScript = prettier;
+        TSX = prettier;
+        JSON = prettier;
+        JSONC = prettier;
+        Astro = prettier;
       };
 
       lsp = {
@@ -95,19 +112,4 @@ in
       };
     };
   };
-
-  # Toolchains, also available in the terminal.
-  # python3 and gcc come from security.nix, the JDK from configuration.nix.
-  home.packages = with pkgs; [
-    cargo
-    rustc
-    clippy
-    rustfmt
-    nodejs
-    uv
-    maven
-    gradle
-    cmake
-    gnumake
-  ];
 }
