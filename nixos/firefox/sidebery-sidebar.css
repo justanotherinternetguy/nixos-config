@@ -1,32 +1,31 @@
-/* ══════════════════════════════════════════════════════════════════
-   Minimalist Dark + #8941AD Purple Rice — Sidebery Sidebar CSS
-   ══════════════════════════════════════════════════════════════════ */
+/* Gruvbox for the Sidebery sidebar. @names@ are filled in from
+   themes/gruvbox/palette.nix by firefox.nix. */
 
 #root.root {
   --tabs-height: 34px;
   --tabs-inner-gap: 8px;
   --tabs-margin: 4px;
-  --tabs-font: 12.5px "JetBrainsMono Nerd Font", monospace;
-  --tabs-count-font: 11px "JetBrainsMono Nerd Font", monospace;
+  --tabs-font: 16px "@font_ui@", monospace;
+  --tabs-count-font: 14px "@font_ui@", monospace;
   --general-margin: 4px;
   --general-border-radius: 0px;
 
-  --frame-bg: #0f0f0f;
-  --frame-fg: #efedf2;
-  --toolbar-bg: #0f0f0f;
-  --toolbar-fg: #9b94a8;
-  --toolbar-fg-active: #efedf2;
-  --toolbar-el-overlay-hover-bg: #24202b;
-  --toolbar-el-overlay-active-bg: rgba(137, 65, 173, 0.28);
-  --tabs-normal-fg: #c9c3d4;
-  --tabs-activated-bg: rgba(137, 65, 173, 0.20);
-  --tabs-activated-fg: #fcfbff;
-  --tabs-hover-bg: #1c1922;
-  --tabs-selected-bg: rgba(137, 65, 173, 0.30);
-  --popup-bg: #1a181e;
-  --popup-fg: #efedf2;
-  --popup-border: #3f364d;
-  --accent: #8941AD;
+  --frame-bg: @bg0_h@;
+  --frame-fg: @fg1@;
+  --toolbar-bg: @bg0_h@;
+  --toolbar-fg: @fg4@;
+  --toolbar-fg-active: @fg1@;
+  --toolbar-el-overlay-hover-bg: @bg1@;
+  --toolbar-el-overlay-active-bg: @bg2@;
+  --tabs-normal-fg: @fg2@;
+  --tabs-activated-bg: @yellow@;
+  --tabs-activated-fg: @bg0_h@;
+  --tabs-hover-bg: @bg1@;
+  --tabs-selected-bg: @bg2@;
+  --popup-bg: @bg0@;
+  --popup-fg: @fg1@;
+  --popup-border: @bg3@;
+  --accent: @yellow@;
 }
 
 #root[data-act-el-color-scheme="dark"] {
@@ -34,45 +33,40 @@
 }
 
 .NavigationBar {
-  border-bottom: 1px solid #2c2635 !important;
+  border-bottom: 1px solid @bg2@ !important;
   padding-bottom: 2px !important;
 }
 
 .NavigationBar .nav-item {
   border: 1px solid transparent !important;
-  transition: background-color 120ms ease, border-color 120ms ease !important;
 }
 
 .NavigationBar .nav-item[data-active="true"] {
-  background-color: rgba(137, 65, 173, 0.22) !important;
-  border: 1px solid #8941AD !important;
+  background-color: @bg1@ !important;
+  border-color: @yellow@ !important;
 }
 
 .NavigationBar .main-items .nav-item[data-class="panel"] .name-box {
   border-width: 1px !important;
 }
 
-.Tab .body {
-  border-left: 2px solid transparent !important;
-  transition: background-color 110ms ease, border-color 110ms ease !important;
-}
-
 .Tab:hover .body {
-  background-color: #1c1922 !important;
+  background-color: @bg1@ !important;
 }
 
+/* The open tab, in inverse video */
 .Tab[data-active="true"] .body {
-  background-color: rgba(137, 65, 173, 0.20) !important;
-  border-left: 2px solid #8941AD !important;
-  border-top: 1px solid rgba(137, 65, 173, 0.35) !important;
-  border-right: 1px solid rgba(137, 65, 173, 0.35) !important;
-  border-bottom: 1px solid rgba(137, 65, 173, 0.35) !important;
+  background-color: @yellow@ !important;
   border-radius: 0px !important;
+}
+
+.Tab[data-active="true"] .title,
+.Tab[data-active="true"] .close {
+  color: @bg0_h@ !important;
 }
 
 .Tab .close {
   opacity: 0.45;
-  transition: opacity 120ms ease, color 120ms ease;
 }
 
 .Tab:hover .close {
@@ -82,13 +76,9 @@
 /* Subtle scrollbar & clean panel dividers */
 .ScrollBox > .scroll-container {
   scrollbar-width: thin !important;
-  scrollbar-color: #352f3d #0f0f0f !important;
-}
-
-.Tab .title {
-  letter-spacing: 0.01em;
+  scrollbar-color: @bg3@ @bg0_h@ !important;
 }
 
 .PinnedTabsBar {
-  border-bottom: 1px solid #2c2635 !important;
+  border-bottom: 1px solid @bg2@ !important;
 }

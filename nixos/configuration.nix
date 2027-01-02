@@ -6,6 +6,7 @@
       ./security.nix
       ./performance.nix
       ./firefox.nix
+      ./themes/gruvbox/system.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -101,6 +102,9 @@
     jdk
     lshw
     gnome-tweaks
+    gnome-disk-utility
+    poppler-utils
+    wireguard-tools
     ffmpeg
   ];
   fonts.packages = with pkgs; [
@@ -137,6 +141,8 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
+    # Files already in the way of a managed one are renamed to <name>.hm-backup
+    backupFileExtension = "hm-backup";
 
     users.swiftie = import ./home.nix;
   };
@@ -174,7 +180,6 @@
     "us.zoom.Zoom"
     "org.videolan.VLC"
     "org.gimp.GIMP"
-    "org.vinegarhq.Sober"
     "org.kde.krita"
     "com.valvesoftware.Steam"
     "com.github.wwmm.easyeffects"
@@ -196,8 +201,23 @@
     "md.obsidian.Obsidian"
     "org.kde.okular"
     "com.orcaslicer.OrcaSlicer"
+    "org.gtk.Gtk3theme.adw-gtk3-dark" # GTK 3 theme for the apps above
     { appId = "net.supercellwx.app"; origin = "supercell-wx"; }
   ];
+
+  # Permissions on top of each app's own; these files are owned by Nix. Anything
+  # changed in Flatseal is stored per user and wins over these.
+  services.flatpak.overrides = {
+    writeMode = "replace";
+    pruneUnmanagedOverrides = true;
+    # Let GTK apps read the gruvbox theme, which links into the Nix store
+    # (GIMP and Inkscape already can)
+    settings = {
+      "com.github.flxzt.rnote".Context.filesystems = [ "xdg-config/gtk-4.0:ro" "/nix/store:ro" ];
+      "com.github.tchx84.Flatseal".Context.filesystems = [ "xdg-config/gtk-4.0:ro" "/nix/store:ro" ];
+      "com.github.xournalpp.xournalpp".Context.filesystems = [ "xdg-config/gtk-3.0:ro" ];
+    };
+  };
 
   # nix-flatpak uninstalls apps removed from the list above but keeps their data.
   # Once it succeeds, delete ~/.var/app/<id> for every app that is neither
@@ -240,6 +260,10 @@
   boot.loader.systemd-boot.configurationLimit = 10;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # No channels: everything, <nixpkgs> included, uses the nixos-unstable revision
+  # in flake.lock. Update with: nix flake update --flake ~/nixos-config/nixos
+  nix.channel.enable = false;
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797968997,
+        "narHash": "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "antigravity-nix": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -18,6 +34,22 @@
       "original": {
         "owner": "jacopone",
         "repo": "antigravity-nix",
+        "type": "github"
+      }
+    },
+    "emil-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798831730,
+        "narHash": "sha256-q0y8j/pQ6PQ5kJcz+DWvIsktcBDZmmVve4QoXU39qRI=",
+        "owner": "emilkowalski",
+        "repo": "skills",
+        "rev": "f5ea3bc7340940483154e298c5c30905bad43b94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilkowalski",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -57,6 +89,22 @@
         "owner": "nix-community",
         "ref": "master",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "interface-design-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781955164,
+        "narHash": "sha256-L3OgE08i0lL69YEkfhmFJxIpreMCj5R5kuyIT7w3UmU=",
+        "owner": "Dammyjay93",
+        "repo": "interface-design",
+        "rev": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Dammyjay93",
+        "repo": "interface-design",
         "type": "github"
       }
     },
@@ -198,11 +246,31 @@
     },
     "root": {
       "inputs": {
+        "anthropic-skills": "anthropic-skills",
         "antigravity-nix": "antigravity-nix",
+        "emil-skills": "emil-skills",
         "home-manager": "home-manager",
+        "interface-design-skill": "interface-design-skill",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
-        "pwndbg": "pwndbg"
+        "pwndbg": "pwndbg",
+        "social-media-skills": "social-media-skills"
+      }
+    },
+    "social-media-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792076119,
+        "narHash": "sha256-0a51O/2F5Y4/tk3Q/iXDaCF74EIMtVaxp1iaMx/Oh/Q=",
+        "owner": "social-media-skills",
+        "repo": "skills",
+        "rev": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "social-media-skills",
+        "repo": "skills",
+        "type": "github"
       }
     },
     "systems": {

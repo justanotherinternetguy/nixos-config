@@ -1,22 +1,22 @@
-/* ══════════════════════════════════════════════════════════════════
-   Minimalist Dark + #8941AD Purple Rice — Firefox userChrome.css
-   Designed for vertical tabs (Sidebery) with sharp 0px geometry.
-   ══════════════════════════════════════════════════════════════════ */
+/* Gruvbox for Firefox's own interface, for vertical tabs in Sidebery.
+   @names@ are filled in from themes/gruvbox/palette.nix by firefox.nix. */
 
 :root {
-  --rice-bg:        #0f0f0f;
-  --rice-bg-alt:    #141218;
-  --rice-surface:   #1a181e;
-  --rice-hover:     #24202b;
-  --rice-border:    #2c2635;
-  --rice-border-hi: #3f364d;
-  --rice-accent:    #8941AD;
-  --rice-accent-hi: #a865cc;
-  --rice-fg:        #efedf2;
-  --rice-fg-muted:  #9b94a8;
+  --rice-bg:        @bg0_h@;
+  --rice-bg-alt:    @bg0@;
+  --rice-surface:   @bg0_s@;
+  --rice-hover:     @bg1@;
+  --rice-border:    @bg2@;
+  --rice-border-hi: @bg3@;
+  --rice-accent:    @yellow@;
+  --rice-on-accent: @bg0_h@;
+  --rice-fg:        @fg1@;
+  --rice-fg-muted:  @fg4@;
 
   --toolbar-bgcolor: var(--rice-bg) !important;
   --toolbar-color: var(--rice-fg) !important;
+  --toolbarbutton-icon-fill: var(--rice-fg) !important;
+  --lwt-toolbarbutton-icon-fill: var(--rice-fg) !important;
   --toolbar-field-background-color: var(--rice-surface) !important;
   --toolbar-field-color: var(--rice-fg) !important;
   --toolbar-field-border-color: var(--rice-border) !important;
@@ -32,13 +32,13 @@
   --panel-color: var(--rice-fg) !important;
   --panel-border-color: var(--rice-border-hi) !important;
   --autocomplete-popup-background: var(--rice-surface) !important;
-  --autocomplete-popup-highlight-background: rgba(137, 65, 173, 0.28) !important;
-  --autocomplete-popup-highlight-color: #fcfbff !important;
+  --autocomplete-popup-highlight-background: var(--rice-accent) !important;
+  --autocomplete-popup-highlight-color: var(--rice-on-accent) !important;
   --urlbar-box-bgcolor: var(--rice-hover) !important;
   --urlbar-box-focus-bgcolor: var(--rice-hover) !important;
   --focus-outline-color: var(--rice-accent) !important;
   --toolbarbutton-hover-background: var(--rice-hover) !important;
-  --toolbarbutton-active-background: rgba(137, 65, 173, 0.32) !important;
+  --toolbarbutton-active-background: var(--rice-border) !important;
   --sidebar-background-color: var(--rice-bg) !important;
   --sidebar-text-color: var(--rice-fg) !important;
   --sidebar-border-color: var(--rice-border) !important;
@@ -48,10 +48,11 @@
   --arrowpanel-border-radius: 0px !important;
 }
 
-/* Sharp corners + Nerd Font everywhere */
+/* Square corners and the pixel font everywhere. The font is only sharp at 12, 14,
+   16, 18, 20, 22, 24 and 32px. */
 * {
   border-radius: 0px !important;
-  font-family: "JetBrainsMono Nerd Font", monospace !important;
+  font-family: "@font_ui@", monospace !important;
 }
 
 /* Hide horizontal tab strip (using Sidebery vertical tabs) */
@@ -85,7 +86,6 @@
 
 #PersonalToolbar .bookmark-item {
   color: var(--rice-fg-muted) !important;
-  transition: background-color 120ms ease, color 120ms ease !important;
 }
 
 #PersonalToolbar .bookmark-item:hover {
@@ -93,9 +93,9 @@
   color: var(--rice-fg) !important;
 }
 
-/* URL Bar — flat dark surface with crisp purple focus border */
+/* URL Bar — flat dark surface with yellow focus border */
 #urlbar {
-  font-size: 13px !important;
+  font-size: 16px !important;
   color: var(--rice-fg) !important;
 }
 
@@ -103,7 +103,6 @@
   background-color: var(--rice-surface) !important;
   border: 1px solid var(--rice-border) !important;
   box-shadow: none !important;
-  transition: border-color 140ms ease, background-color 140ms ease !important;
 }
 
 #urlbar:hover > #urlbar-background {
@@ -113,8 +112,8 @@
 #urlbar[focused="true"] > #urlbar-background,
 #urlbar[open] > #urlbar-background {
   background-color: var(--rice-bg-alt) !important;
-  border: 1px solid var(--rice-accent) !important;
-  box-shadow: 0 0 0 1px rgba(137, 65, 173, 0.25) !important;
+  border: 2px solid var(--rice-accent) !important;
+  box-shadow: none !important;
 }
 
 /* URL Bar dropdown */
@@ -124,23 +123,28 @@
 }
 
 .urlbarView-row {
-  border-left: 2px solid transparent !important;
+  border: none !important;
 }
 
 .urlbarView-row[selected],
 .urlbarView-row:hover {
-  background-color: rgba(137, 65, 173, 0.22) !important;
-  border-left-color: var(--rice-accent) !important;
+  background-color: var(--rice-hover) !important;
 }
 
-.urlbarView-url {
-  color: var(--rice-accent-hi) !important;
+/* The row Enter will open, in inverse video */
+.urlbarView-row[selected],
+.urlbarView-row[selected] * {
+  background-color: var(--rice-accent) !important;
+  color: var(--rice-on-accent) !important;
+}
+
+.urlbarView-row:not([selected]) .urlbarView-url {
+  color: @blue@ !important;
 }
 
 /* Hide noisy URL bar elements until hovered */
 #tracking-protection-icon-container {
   opacity: 0.55;
-  transition: opacity 120ms ease;
 }
 
 #urlbar:hover #tracking-protection-icon-container,
@@ -151,7 +155,6 @@
 /* Toolbar buttons */
 #nav-bar toolbarbutton {
   color: var(--rice-fg) !important;
-  transition: background-color 120ms ease, color 120ms ease !important;
 }
 
 #nav-bar toolbarbutton:hover > .toolbarbutton-icon,
@@ -163,8 +166,8 @@
 #nav-bar toolbarbutton[open="true"] > .toolbarbutton-badge-stack,
 #nav-bar toolbarbutton[checked="true"] > .toolbarbutton-icon,
 #nav-bar toolbarbutton[checked="true"] > .toolbarbutton-badge-stack {
-  background-color: rgba(137, 65, 173, 0.30) !important;
-  fill: #fcfbff !important;
+  background-color: var(--rice-accent) !important;
+  fill: var(--rice-on-accent) !important;
 }
 
 /* Clean, borderless sidebar for Sidebery */
@@ -184,7 +187,6 @@
   width: 3px !important;
   border: none !important;
   background-color: transparent !important;
-  transition: background-color 150ms ease !important;
 }
 
 #sidebar-splitter:hover {
@@ -203,8 +205,8 @@ menuitem:hover,
 menu:hover,
 menuitem[_moz-menuactive="true"],
 menu[_moz-menuactive="true"] {
-  background-color: rgba(137, 65, 173, 0.28) !important;
-  color: #fcfbff !important;
+  background-color: var(--rice-accent) !important;
+  color: var(--rice-on-accent) !important;
 }
 
 menuseparator {
@@ -215,10 +217,9 @@ menuseparator {
 #statuspanel-label {
   background-color: var(--rice-surface) !important;
   color: var(--rice-fg-muted) !important;
-  border: 1px solid var(--rice-border) !important;
-  border-left: 2px solid var(--rice-accent) !important;
+  border: 2px solid var(--rice-border) !important;
   padding: 2px 8px !important;
-  font-size: 11px !important;
+  font-size: 14px !important;
 }
 
 /* Find bar */
@@ -260,19 +261,18 @@ sidebar-main .tools-and-extensions > moz-button {
   border-radius: 0px !important;
   color: var(--rice-fg-muted) !important;
   --button-background-color-hover: var(--rice-hover) !important;
-  --button-background-color-active: rgba(137, 65, 173, 0.28) !important;
+  --button-background-color-active: var(--rice-border) !important;
   --button-text-color: var(--rice-fg-muted) !important;
-  --button-text-color-hover: #fcfbff !important;
+  --button-text-color-hover: @fg0@ !important;
   --icon-color: var(--rice-fg-muted) !important;
-  --icon-color-hover: #fcfbff !important;
+  --icon-color-hover: @fg0@ !important;
 }
 
 sidebar-main moz-button[aria-pressed="true"],
 sidebar-main moz-button[checked="true"],
 #sidebar-main toolbarbutton[checked="true"] {
-  background-color: rgba(137, 65, 173, 0.22) !important;
-  border-left: 2px solid var(--rice-accent) !important;
-  color: #fcfbff !important;
+  background-color: var(--rice-accent) !important;
+  color: var(--rice-on-accent) !important;
 }
 
 #sidebar-launcher-splitter {
@@ -285,4 +285,11 @@ sidebar-main moz-button[checked="true"],
 #sidebar {
   background-color: var(--rice-bg) !important;
   color: var(--rice-fg) !important;
+}
+
+/* Menus get the same solid shadow as the rest of the desktop */
+menupopup::part(content),
+panel::part(content) {
+  border: 2px solid var(--rice-border-hi) !important;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.5) !important;
 }

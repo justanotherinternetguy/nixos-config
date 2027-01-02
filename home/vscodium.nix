@@ -6,21 +6,7 @@
 # Built into VSCodium (no extension needed): HTML, CSS, JS/TS, JSON.
 # Find extensions: https://search.nixos.org/packages?query=vscode-extensions
 let
-  # Same palette as the GNOME, GTK, ghostty and Zed themes
-  wired-lain = pkgs.vscode-utils.buildVscodeExtension {
-    pname = "wired-lain";
-    version = "1.0.0";
-    src = ./themes/wired-lain-vscode;
-    sourceRoot = "wired-lain-vscode";
-    vscodeExtPublisher = "swiftie";
-    vscodeExtName = "wired-lain";
-    vscodeExtUniqueId = "swiftie.wired-lain";
-  };
-
-  prettier = {
-    "editor.defaultFormatter" = "esbenp.prettier-vscode";
-    "editor.formatOnSave" = true;
-  };
+  inherit (import ../nixos/themes/gruvbox/palette.nix { inherit lib; }) fonts;
 in
 {
   programs.vscodium = {
@@ -59,14 +45,22 @@ in
         # Same as in Zed
         jnoortheen.nix-ide
         vscodevim.vim
-        wired-lain
+        jdinhlife.gruvbox
       ];
 
       userSettings = {
-        "workbench.colorTheme" = "Wired Lain";
-        "editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";
+        # The pixel font is only sharp at 12, 14, 16, 18, 20, 22, 24 and 32
+        "workbench.colorTheme" = "Gruvbox Dark Hard";
+        "editor.fontFamily" = "'${fonts.ui}', monospace";
+        "editor.fontSize" = 16;
+        "terminal.integrated.fontSize" = 16;
         "telemetry.telemetryLevel" = "off";
         "redhat.telemetry.enabled" = false;
+
+        # Prettier formats everything it supports; languages it can't format
+        # set their own formatter below
+        "editor.defaultFormatter" = "esbenp.prettier-vscode";
+        "editor.formatOnSave" = true;
 
         # Python: basedpyright for types, ruff for linting and formatting
         "python.languageServer" = "None";
@@ -94,20 +88,12 @@ in
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = lib.getExe pkgs.nixd;
         "nix.serverSettings".nixd.formatting.command = [ (lib.getExe pkgs.nixfmt) ];
+        "[nix]"."editor.defaultFormatter" = "jnoortheen.nix-ide";
 
-        "[html]" = prettier;
-        "[css]" = prettier;
-        "[javascript]" = prettier;
-        "[javascriptreact]" = prettier;
-        "[typescript]" = prettier;
-        "[typescriptreact]" = prettier;
-        "[json]" = prettier;
-        "[jsonc]" = prettier;
+        "[toml]"."editor.defaultFormatter" = "tamasfe.even-better-toml";
+
         # The Astro extension bundles Prettier with its Astro plugin
-        "[astro]" = {
-          "editor.defaultFormatter" = "astro-build.astro-vscode";
-          "editor.formatOnSave" = true;
-        };
+        "[astro]"."editor.defaultFormatter" = "astro-build.astro-vscode";
       };
     };
   };

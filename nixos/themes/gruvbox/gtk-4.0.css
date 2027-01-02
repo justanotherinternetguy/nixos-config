@@ -1,0 +1,81 @@
+/* Gruvbox for GTK 4 and libadwaita. The rest of the styling is in gtk.css. */
+
+:root {
+  --accent-color: @yellow@;
+  --accent-bg-color: @yellow@;
+  --accent-fg-color: @bg0_h@;
+  --destructive-color: @red@;
+  --destructive-bg-color: @red_dim@;
+  --destructive-fg-color: @fg0@;
+  --success-color: @green@;
+  --success-bg-color: @green_dim@;
+  --success-fg-color: @bg0_h@;
+  --warning-color: @orange@;
+  --warning-bg-color: @orange_dim@;
+  --warning-fg-color: @bg0_h@;
+  --error-color: @red@;
+  --error-bg-color: @red_dim@;
+  --error-fg-color: @fg0@;
+
+  --window-bg-color: @bg0@;
+  --window-fg-color: @fg1@;
+  --view-bg-color: @bg0_h@;
+  --view-fg-color: @fg1@;
+  --headerbar-bg-color: @bg0@;
+  --headerbar-fg-color: @fg1@;
+  --headerbar-border-color: @bg2@;
+  --headerbar-backdrop-color: @bg0@;
+  --headerbar-shade-color: @bg2@;
+  --headerbar-darker-shade-color: @bg2@;
+  --sidebar-bg-color: @bg0_s@;
+  --sidebar-fg-color: @fg1@;
+  --sidebar-backdrop-color: @bg0_s@;
+  --sidebar-border-color: @bg2@;
+  --sidebar-shade-color: @bg0_h@;
+  --secondary-sidebar-bg-color: @bg0@;
+  --secondary-sidebar-fg-color: @fg1@;
+  --secondary-sidebar-backdrop-color: @bg0@;
+  --secondary-sidebar-border-color: @bg2@;
+  --card-bg-color: @bg0_s@;
+  --card-fg-color: @fg1@;
+  --card-shade-color: @bg1@;
+  --dialog-bg-color: @bg0@;
+  --dialog-fg-color: @fg1@;
+  --popover-bg-color: @bg0@;
+  --popover-fg-color: @fg1@;
+  --popover-shade-color: @bg2@;
+  --overview-bg-color: @bg0_h@;
+  --overview-fg-color: @fg1@;
+  --thumbnail-bg-color: @bg0_s@;
+  --thumbnail-fg-color: @fg1@;
+  --active-toggle-bg-color: @yellow@;
+  --active-toggle-fg-color: @bg0_h@;
+  --shade-color: @bg0_h@;
+  --scrollbar-outline-color: @bg0_h@;
+  --window-radius: 0px;
+  --dim-opacity: 70%;
+}
+
+/* The focused window is outlined, as in a tiling window manager. GTK paints the
+   last shadow on top (browsers, the first), so the outline comes second. */
+window.csd {
+  outline: none;
+  box-shadow: 8px 8px 0 2px rgba(0, 0, 0, 0.5), 0 0 0 2px @yellow@;
+}
+
+window.csd:backdrop {
+  box-shadow: 8px 8px 0 2px rgba(0, 0, 0, 0.3), 0 0 0 2px @bg2@;
+}
+
+window.csd.maximized,
+window.csd.fullscreen,
+window.csd.tiled {
+  box-shadow: none;
+}
+
+/* headerbar has its own line, see gtk.css */
+toolbarview > .top-bar.raised,
+toolbarview > .bottom-bar.raised {
+  box-shadow: none;
+}
+

@@ -13,6 +13,24 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Claude Code skills, see ../home/claude-skills.nix
+    social-media-skills = {
+      url = "github:social-media-skills/skills";
+      flake = false;
+    };
+    anthropic-skills = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+    interface-design-skill = {
+      url = "github:Dammyjay93/interface-design";
+      flake = false;
+    };
+    emil-skills = {
+      url = "github:emilkowalski/skills";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, nix-flatpak, home-manager, ... }@inputs:

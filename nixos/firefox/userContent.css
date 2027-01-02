@@ -1,160 +1,163 @@
+/* Gruvbox for Firefox's built-in pages. @names@ are filled in from
+   themes/gruvbox/palette.nix by firefox.nix. */
+
 /* Skip about:blank and about:srcdoc: websites use those for their own iframes */
 @-moz-document regexp("about:(?!blank|srcdoc).*") {
 	body {
-		background-color: #0f0f0f !important;
-		color: #f4decd !important;
+		background-color: @bg0_h@ !important;
+		color: @fg1@ !important;
 	}
 
 	* {
 		border-radius: 0px !important;
-		font-family: "JetBrainsMono Nerd Font", monospace !important;
+		font-family: "@font_ui@", monospace !important;
 	}
 
 	button:hover, .button:hover {
-		background-color: #8941AD !important;
-		color: #fcfbff !important;
+		background-color: @yellow@ !important;
+		color: @bg0_h@ !important;
 	}
 
 	* {
-		--text-color:							#efedf2 !important;
-		--color-accent-primary:					light-dark(#8941AD66, #8941AD) !important;
-		--color-accent-secondary:				light-dark(#a865cc66, #a865cc) !important;
+		--text-color:							@fg1@ !important;
+		--color-accent-primary:					@yellow@ !important;
+		--color-accent-secondary:				@yellow_dim@ !important;
 	}
 
 	* {
-		--color-blue-0:  #71b4d6 !important;
-		--color-blue-10: #71b4d6 !important;
-		--color-blue-20: #71b4d6 !important;
-		--color-blue-30: #71b4d6 !important;
-		--color-blue-40: #71b4d6 !important;
-		--color-blue-50: #71b4d6 !important;
-		--color-blue-60: #71b4d6 !important;
-		--color-blue-70: #71b4d6 !important;
-		--color-blue-80: #71b4d6 !important;
-		--color-blue-90: #71b4d6 !important;
-		--color-cyan-0:  #7ec9a3 !important;
-		--color-cyan-10: #7ec9a3 !important;
-		--color-cyan-20: #7ec9a3 !important;
-		--color-cyan-30: #7ec9a3 !important;
-		--color-cyan-40: #7ec9a3 !important;
-		--color-cyan-50: #7ec9a3 !important;
-		--color-cyan-60: #7ec9a3 !important;
-		--color-cyan-70: #7ec9a3 !important;
-		--color-cyan-80: #7ec9a3 !important;
-		--color-cyan-90: #7ec9a3 !important;
-		--color-gray-0:  #fcfbff !important;
-		--color-gray-05: #f7f6fb !important;
-		--color-gray-10: #efedf2 !important;
-		--color-gray-15: #e3e2e7 !important;
-		--color-gray-20: #d6d5da !important;
-		--color-gray-25: #c7c6cb !important;
-		--color-gray-30: #b7b6ba !important;
-		--color-gray-35: #a6a4a9 !important;
-		--color-gray-40: #949297 !important;
-		--color-gray-45: #817f84 !important;
-		--color-gray-50: #67666a !important;
-		--color-gray-55: #515054 !important;
-		--color-gray-60: #3f3e42 !important;
-		--color-gray-65: #312f33 !important;
-		--color-gray-70: #252428 !important;
-		--color-gray-75: #1d1b1f !important;
-		--color-gray-80: #171519 !important;
-		--color-gray-85: #131215 !important;
-		--color-gray-90: #121114 !important;
-		--color-green-0:  #7ec97e !important;
-		--color-green-10: #7ec97e !important;
-		--color-green-20: #7ec97e !important;
-		--color-green-30: #7ec97e !important;
-		--color-green-40: #7ec97e !important;
-		--color-green-50: #7ec97e !important;
-		--color-green-60: #7ec97e !important;
-		--color-green-70: #7ec97e !important;
-		--color-green-80: #7ec97e !important;
-		--color-green-90: #7ec97e !important;
-		--color-orange-0:  #8941AD !important;
-		--color-orange-10: #8941AD !important;
-		--color-orange-20: #8941AD !important;
-		--color-orange-30: #8941AD !important;
-		--color-orange-40: #8941AD !important;
-		--color-orange-50: #8941AD !important;
-		--color-orange-60: #8941AD !important;
-		--color-orange-70: #8941AD !important;
-		--color-orange-80: #8941AD !important;
-		--color-orange-90: #8941AD !important;
-		--color-pink-0:  #8941AD !important;
-		--color-pink-10: #8941AD !important;
-		--color-pink-20: #8941AD !important;
-		--color-pink-30: #8941AD !important;
-		--color-pink-40: #8941AD !important;
-		--color-pink-50: #8941AD !important;
-		--color-pink-60: #8941AD !important;
-		--color-pink-70: #8941AD !important;
-		--color-pink-80: #8941AD !important;
-		--color-pink-90: #8941AD !important;
-		--color-purple-0:  #8941AD !important;
-		--color-purple-10: #8941AD !important;
-		--color-purple-20: #8941AD !important;
-		--color-purple-30: #8941AD !important;
-		--color-purple-40: #8941AD !important;
-		--color-purple-50: #8941AD !important;
-		--color-purple-60: #8941AD !important;
-		--color-purple-70: #8941AD !important;
-		--color-purple-80: #8941AD !important;
-		--color-purple-90: #8941AD !important;
-		--color-red-0:  #f16e65 !important;
-		--color-red-10: #f16e65 !important;
-		--color-red-20: #f16e65 !important;
-		--color-red-30: #f16e65 !important;
-		--color-red-40: #f16e65 !important;
-		--color-red-50: #f16e65 !important;
-		--color-red-60: #f16e65 !important;
-		--color-red-70: #f16e65 !important;
-		--color-red-80: #f16e65 !important;
-		--color-red-90: #f16e65 !important;
-		--color-violet-0:  #8941AD !important;
-		--color-violet-10: #8941AD !important;
-		--color-violet-20: #8941AD !important;
-		--color-violet-30: #8941AD !important;
-		--color-violet-40: #8941AD !important;
-		--color-violet-50: #8941AD !important;
-		--color-violet-60: #8941AD !important;
-		--color-violet-70: #8941AD !important;
-		--color-violet-80: #8941AD !important;
-		--color-violet-90: #8941AD !important;
-		--color-violet-desaturated-0:  #8941AD !important;
-		--color-violet-desaturated-10: #8941AD !important;
-		--color-violet-desaturated-20: #8941AD !important;
-		--color-violet-desaturated-30: #8941AD !important;
-		--color-violet-desaturated-40: #8941AD !important;
-		--color-violet-desaturated-50: #8941AD !important;
-		--color-violet-desaturated-60: #8941AD !important;
-		--color-violet-desaturated-70: #8941AD !important;
-		--color-violet-desaturated-80: #8941AD !important;
-		--color-violet-desaturated-90: #8941AD !important;
-		--color-yellow-0:  #efbf71 !important;
-		--color-yellow-10: #efbf71 !important;
-		--color-yellow-20: #efbf71 !important;
-		--color-yellow-30: #efbf71 !important;
-		--color-yellow-40: #efbf71 !important;
-		--color-yellow-50: #efbf71 !important;
-		--color-yellow-60: #efbf71 !important;
-		--color-yellow-70: #efbf71 !important;
-		--color-yellow-80: #efbf71 !important;
-		--color-yellow-90: #efbf71 !important;
+		--color-blue-0:  @blue@ !important;
+		--color-blue-10: @blue@ !important;
+		--color-blue-20: @blue@ !important;
+		--color-blue-30: @blue@ !important;
+		--color-blue-40: @blue@ !important;
+		--color-blue-50: @blue@ !important;
+		--color-blue-60: @blue@ !important;
+		--color-blue-70: @blue@ !important;
+		--color-blue-80: @blue@ !important;
+		--color-blue-90: @blue@ !important;
+		--color-cyan-0:  @aqua@ !important;
+		--color-cyan-10: @aqua@ !important;
+		--color-cyan-20: @aqua@ !important;
+		--color-cyan-30: @aqua@ !important;
+		--color-cyan-40: @aqua@ !important;
+		--color-cyan-50: @aqua@ !important;
+		--color-cyan-60: @aqua@ !important;
+		--color-cyan-70: @aqua@ !important;
+		--color-cyan-80: @aqua@ !important;
+		--color-cyan-90: @aqua@ !important;
+		--color-gray-0:  @fg0@ !important;
+		--color-gray-05: @fg0@ !important;
+		--color-gray-10: @fg1@ !important;
+		--color-gray-15: @fg1@ !important;
+		--color-gray-20: @fg2@ !important;
+		--color-gray-25: @fg2@ !important;
+		--color-gray-30: @fg3@ !important;
+		--color-gray-35: @fg4@ !important;
+		--color-gray-40: @gray@ !important;
+		--color-gray-45: @gray@ !important;
+		--color-gray-50: @bg4@ !important;
+		--color-gray-55: @bg3@ !important;
+		--color-gray-60: @bg2@ !important;
+		--color-gray-65: @bg1@ !important;
+		--color-gray-70: @bg0_s@ !important;
+		--color-gray-75: @bg0_s@ !important;
+		--color-gray-80: @bg0@ !important;
+		--color-gray-85: @bg0@ !important;
+		--color-gray-90: @bg0_h@ !important;
+		--color-green-0:  @green@ !important;
+		--color-green-10: @green@ !important;
+		--color-green-20: @green@ !important;
+		--color-green-30: @green@ !important;
+		--color-green-40: @green@ !important;
+		--color-green-50: @green@ !important;
+		--color-green-60: @green@ !important;
+		--color-green-70: @green@ !important;
+		--color-green-80: @green@ !important;
+		--color-green-90: @green@ !important;
+		--color-orange-0:  @orange@ !important;
+		--color-orange-10: @orange@ !important;
+		--color-orange-20: @orange@ !important;
+		--color-orange-30: @orange@ !important;
+		--color-orange-40: @orange@ !important;
+		--color-orange-50: @orange@ !important;
+		--color-orange-60: @orange@ !important;
+		--color-orange-70: @orange@ !important;
+		--color-orange-80: @orange@ !important;
+		--color-orange-90: @orange@ !important;
+		--color-pink-0:  @purple@ !important;
+		--color-pink-10: @purple@ !important;
+		--color-pink-20: @purple@ !important;
+		--color-pink-30: @purple@ !important;
+		--color-pink-40: @purple@ !important;
+		--color-pink-50: @purple@ !important;
+		--color-pink-60: @purple@ !important;
+		--color-pink-70: @purple@ !important;
+		--color-pink-80: @purple@ !important;
+		--color-pink-90: @purple@ !important;
+		--color-purple-0:  @purple@ !important;
+		--color-purple-10: @purple@ !important;
+		--color-purple-20: @purple@ !important;
+		--color-purple-30: @purple@ !important;
+		--color-purple-40: @purple@ !important;
+		--color-purple-50: @purple@ !important;
+		--color-purple-60: @purple@ !important;
+		--color-purple-70: @purple@ !important;
+		--color-purple-80: @purple@ !important;
+		--color-purple-90: @purple@ !important;
+		--color-red-0:  @red@ !important;
+		--color-red-10: @red@ !important;
+		--color-red-20: @red@ !important;
+		--color-red-30: @red@ !important;
+		--color-red-40: @red@ !important;
+		--color-red-50: @red@ !important;
+		--color-red-60: @red@ !important;
+		--color-red-70: @red@ !important;
+		--color-red-80: @red@ !important;
+		--color-red-90: @red@ !important;
+		--color-violet-0:  @purple@ !important;
+		--color-violet-10: @purple@ !important;
+		--color-violet-20: @purple@ !important;
+		--color-violet-30: @purple@ !important;
+		--color-violet-40: @purple@ !important;
+		--color-violet-50: @purple@ !important;
+		--color-violet-60: @purple@ !important;
+		--color-violet-70: @purple@ !important;
+		--color-violet-80: @purple@ !important;
+		--color-violet-90: @purple@ !important;
+		--color-violet-desaturated-0:  @purple@ !important;
+		--color-violet-desaturated-10: @purple@ !important;
+		--color-violet-desaturated-20: @purple@ !important;
+		--color-violet-desaturated-30: @purple@ !important;
+		--color-violet-desaturated-40: @purple@ !important;
+		--color-violet-desaturated-50: @purple@ !important;
+		--color-violet-desaturated-60: @purple@ !important;
+		--color-violet-desaturated-70: @purple@ !important;
+		--color-violet-desaturated-80: @purple@ !important;
+		--color-violet-desaturated-90: @purple@ !important;
+		--color-yellow-0:  @yellow@ !important;
+		--color-yellow-10: @yellow@ !important;
+		--color-yellow-20: @yellow@ !important;
+		--color-yellow-30: @yellow@ !important;
+		--color-yellow-40: @yellow@ !important;
+		--color-yellow-50: @yellow@ !important;
+		--color-yellow-60: @yellow@ !important;
+		--color-yellow-70: @yellow@ !important;
+		--color-yellow-80: @yellow@ !important;
+		--color-yellow-90: @yellow@ !important;
 	}
 
 	* {
-		--background-color-box:					#1a181e !important;
-		--background-color-box-info:			#1a181e !important;
-		--background-color-information:		    #24202b !important;
-		--background-color-canvas:				#0f0f0f !important;
-		--border-color:							#352f3d !important;
-		--border-color-deemphasized:			#352f3d !important;
-		--button-background-color-muted:		#24202b !important;
-		--button-text-color-ghost-disabled:		#888491 !important;
+		--background-color-box:					@bg0_s@ !important;
+		--background-color-box-info:			@bg0_s@ !important;
+		--background-color-information:		    @bg1@ !important;
+		--background-color-canvas:				@bg0_h@ !important;
+		--border-color:							@bg2@ !important;
+		--border-color-deemphasized:			@bg2@ !important;
+		--button-background-color-muted:		@bg1@ !important;
+		--button-text-color-ghost-disabled:		@bg4@ !important;
 		--button-border:						2px solid var(--border-color) !important;
-		--table-row-background-color-alternate:	#1a181e !important;
-		--text-color-accent-primary-selected:	var(--text-color) !important;
+		--table-row-background-color-alternate:	@bg0_s@ !important;
+		--text-color-accent-primary-selected:	@bg0_h@ !important;
 	}
 
 	* {
@@ -168,13 +171,13 @@
 /* Minimal clean New Tab / Home page */
 @-moz-document url("about:newtab"), url("about:home") {
 	body {
-		background-color: #0f0f0f !important;
-		color: #efedf2 !important;
-		--newtab-background-color: #0f0f0f !important;
-		--newtab-background-color-secondary: #1a181e !important;
-		--newtab-text-primary-color: #efedf2 !important;
-		--newtab-primary-action-background: #8941AD !important;
-		--newtab-element-hover-color: #24202b !important;
+		background-color: @bg0_h@ !important;
+		color: @fg1@ !important;
+		--newtab-background-color: @bg0_h@ !important;
+		--newtab-background-color-secondary: @bg0_s@ !important;
+		--newtab-text-primary-color: @fg1@ !important;
+		--newtab-primary-action-background: @yellow@ !important;
+		--newtab-element-hover-color: @bg1@ !important;
 	}
 
 	/* Hide clutter: weather, recommended/popular stories, sponsored labels */
@@ -200,46 +203,46 @@
 		padding-bottom: 8vh !important;
 	}
 
-	/* Sleek dark search bar with #8941AD border instead of a solid orange block */
+	/* Sleek dark search bar with a yellow border instead of a solid block */
 	.search-handoff-button,
 	.search-wrapper input {
-		background-color: #1a181e !important;
-		color: #efedf2 !important;
-		border: 1px solid #8941AD !important;
+		background-color: @bg0_s@ !important;
+		color: @fg1@ !important;
+		border: 2px solid @yellow@ !important;
 		box-shadow: none !important;
 	}
 
 	.search-handoff-button .fake-textbox {
-		color: #b7b0c2 !important;
+		color: @fg4@ !important;
 	}
 
 	.search-handoff-button:hover,
 	.search-wrapper input:focus {
-		border-color: #a865cc !important;
-		background-color: #211c27 !important;
+		border-color: @fg0@ !important;
+		background-color: @bg1@ !important;
 	}
 
 	/* Clean dark shortcut tiles */
 	.top-site-outer .tile {
-		background-color: #1a181e !important;
-		border: 1px solid #2c2633 !important;
+		background-color: @bg0_s@ !important;
+		border: 1px solid @bg2@ !important;
 		box-shadow: none !important;
 	}
 
 	.top-site-outer:hover .tile {
-		border-color: #8941AD !important;
-		background-color: #24202b !important;
+		border-color: @yellow@ !important;
+		background-color: @bg1@ !important;
 	}
 
 	.personalize-button {
-		background-color: #1a181e !important;
-		border: 1px solid #352f3d !important;
-		color: #b7b0c2 !important;
+		background-color: @bg0_s@ !important;
+		border: 1px solid @bg2@ !important;
+		color: @fg4@ !important;
 	}
 
 	.personalize-button:hover {
-		background-color: #8941AD !important;
-		border-color: #8941AD !important;
-		color: #fcfbff !important;
+		background-color: @yellow@ !important;
+		border-color: @yellow@ !important;
+		color: @bg0_h@ !important;
 	}
 }

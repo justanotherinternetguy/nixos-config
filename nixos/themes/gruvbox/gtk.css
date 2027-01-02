@@ -1,0 +1,84 @@
+/* ── Shared by GTK 3 and 4 ── */
+
+* {
+  border-radius: 0;
+}
+
+radio {
+  border-radius: 100%;
+}
+
+headerbar {
+  border-bottom: 2px solid @bg2@;
+  box-shadow: none;
+}
+
+popover > contents,
+menu,
+.menu,
+.context-menu {
+  border: 2px solid @bg3@;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Selection is inverse video */
+selection,
+text > selection,
+textview text selection,
+.navigation-sidebar row:selected,
+.navigation-sidebar row:selected:hover,
+placessidebar row:selected,
+columnview row:selected,
+listview row:selected,
+treeview.view:selected,
+popover modelbutton:hover,
+popover modelbutton:focus,
+popover modelbutton:selected,
+menuitem:hover {
+  background-color: @yellow@;
+  color: @bg0_h@;
+}
+
+/* Yellow means focus, so selections in other windows are only marked */
+.navigation-sidebar row:selected:backdrop,
+placessidebar row:selected:backdrop,
+columnview row:selected:backdrop,
+listview row:selected:backdrop,
+treeview.view:selected:backdrop {
+  background-color: @bg2@;
+  color: @fg1@;
+}
+
+/* Instant, like a terminal */
+button {
+  transition: none;
+}
+
+scrollbar slider {
+  background-color: @bg3@;
+}
+
+scrollbar slider:hover {
+  background-color: @yellow@;
+}
+
+/* Knobs are pure white otherwise */
+switch > slider,
+switch slider,
+scale > trough > slider,
+scale slider {
+  background-color: @fg1@;
+  box-shadow: none;
+}
+
+switch:checked > slider,
+switch:checked slider {
+  background-color: @bg0_h@;
+}
+
+switch:disabled > slider,
+switch:disabled slider,
+scale:disabled > trough > slider,
+scale:disabled slider {
+  background-color: @bg4@;
+}

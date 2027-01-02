@@ -7,14 +7,7 @@
 # Extension ids: https://zed.dev/extensions
 let
   codelldb = pkgs.vscode-extensions.vadimcn.vscode-lldb;
-
-  # Uses the project's own Prettier and config if it has one, otherwise a copy
-  # Zed downloads (with the Astro plugin)
-  prettier = {
-    formatter = "prettier";
-    prettier.allowed = true;
-    format_on_save = "on";
-  };
+  inherit (import ./themes/gruvbox/palette.nix { inherit lib; }) fonts;
 in
 {
   programs.zed-editor = {
@@ -44,15 +37,16 @@ in
       nixfmt
     ];
 
-    # Same palette as the GNOME, GTK and ghostty themes
-    themes.wired-lain = ./themes/wired-lain/zed.json;
-
     userSettings = {
       vim_mode = true;
 
-      theme = "Wired Lain";
-      ui_font_family = "JetBrainsMono Nerd Font";
-      buffer_font_family = "JetBrainsMono Nerd Font";
+      # The pixel font is only sharp at 12, 14, 16, 18, 20, 22, 24 and 32
+      theme = "Gruvbox Dark Hard";
+      icon_theme = "Zed (Default)";
+      ui_font_family = fonts.ui;
+      ui_font_size = 16;
+      buffer_font_family = fonts.ui;
+      buffer_font_size = 16;
 
       telemetry = {
         diagnostics = false;
@@ -70,6 +64,12 @@ in
       dap.CodeLLDB.binary =
         "${codelldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
 
+      # "auto" is Prettier for every language Zed allows it on (web, JSON, YAML,
+      # Markdown, Astro), otherwise the language server. Prettier is the
+      # project's own if it has one, otherwise a copy Zed downloads.
+      formatter = "auto";
+      format_on_save = "on";
+
       languages = {
         Java.formatter.language_server.name = "jdtls";
         Nix = {
@@ -79,15 +79,6 @@ in
             arguments = [ ];
           };
         };
-
-        HTML = prettier;
-        CSS = prettier;
-        JavaScript = prettier;
-        TypeScript = prettier;
-        TSX = prettier;
-        JSON = prettier;
-        JSONC = prettier;
-        Astro = prettier;
       };
 
       lsp = {

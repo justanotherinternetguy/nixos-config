@@ -1,0 +1,65 @@
+/* Gruvbox for GTK 3, on top of adw-gtk3 (which gives GTK 3 apps the same
+   widgets as GTK 4 ones). The rest of the styling is in gtk.css. */
+
+@define-color accent_color @yellow@;
+@define-color accent_bg_color @yellow@;
+@define-color accent_fg_color @bg0_h@;
+@define-color destructive_color @red@;
+@define-color destructive_bg_color @red_dim@;
+@define-color destructive_fg_color @fg0@;
+@define-color success_color @green@;
+@define-color success_bg_color @green_dim@;
+@define-color success_fg_color @bg0_h@;
+@define-color warning_color @orange@;
+@define-color warning_bg_color @orange_dim@;
+@define-color warning_fg_color @bg0_h@;
+@define-color error_color @red@;
+@define-color error_bg_color @red_dim@;
+@define-color error_fg_color @fg0@;
+@define-color window_bg_color @bg0@;
+@define-color window_fg_color @fg1@;
+@define-color view_bg_color @bg0_h@;
+@define-color view_fg_color @fg1@;
+@define-color headerbar_bg_color @bg0@;
+@define-color headerbar_fg_color @fg1@;
+@define-color headerbar_border_color @bg2@;
+@define-color headerbar_backdrop_color @bg0@;
+@define-color headerbar_shade_color @bg2@;
+@define-color sidebar_bg_color @bg0_s@;
+@define-color sidebar_fg_color @fg1@;
+@define-color sidebar_backdrop_color @bg0_s@;
+@define-color sidebar_shade_color @bg2@;
+@define-color card_bg_color @bg0_s@;
+@define-color card_fg_color @fg1@;
+@define-color card_shade_color @bg1@;
+@define-color dialog_bg_color @bg0@;
+@define-color dialog_fg_color @fg1@;
+@define-color popover_bg_color @bg0@;
+@define-color popover_fg_color @fg1@;
+@define-color shade_color @bg0_h@;
+@define-color scrollbar_outline_color @bg0_h@;
+@define-color thumbnail_bg_color @bg0_s@;
+@define-color thumbnail_fg_color @fg1@;
+@define-color borders @bg2@;
+
+decoration {
+  border-radius: 0;
+  box-shadow: 8px 8px 0 2px rgba(0, 0, 0, 0.5), 0 0 0 2px @yellow@;
+}
+
+decoration:backdrop {
+  box-shadow: 8px 8px 0 2px rgba(0, 0, 0, 0.3), 0 0 0 2px @bg2@;
+}
+
+.maximized decoration,
+.fullscreen decoration,
+.tiled decoration {
+  box-shadow: none;
+}
+
+
+/* With tick marks on one side, the knob is a pointer-shaped image */
+scale.marks-before:not(.marks-after) slider,
+scale.marks-after:not(.marks-before) slider {
+  background-color: transparent;
+}

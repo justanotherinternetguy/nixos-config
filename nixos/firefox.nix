@@ -7,6 +7,10 @@ let
   lock = Value: { inherit Value; Status = "locked"; };
   default = Value: { inherit Value; Status = "default"; };
 
+  # Fills the palette's colours and fonts into the stylesheets
+  inherit (import ./themes/gruvbox/palette.nix { inherit lib; }) render;
+  css = name: pkgs.writeText name (render (./firefox + "/${name}"));
+
   amo = slug: {
     installation_mode = "force_installed";
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
@@ -23,7 +27,7 @@ let
       "jid1-MnnxcxisBPnSXQ@jetpack" = amo "privacy-badger17";
       "${bitwarden}" = amo "bitwarden-password-manager";
       "${sidebery}" = amo "sidebery";
-      "${lainTheme}" = amo "lain-animated-theme";
+      "${lainTheme}".installation_mode = "blocked"; # previous theme; this uninstalls it
       "sponsorBlocker@ajay.app" = amo "sponsorblock";
       "@testpilot-containers" = amo "multi-account-containers";
       "clipper@obsidian.md" = amo "web-clipper-obsidian";
@@ -120,7 +124,7 @@ let
       # appearance
       "toolkit.legacyUserProfileCustomizations.stylesheets" = lock true;
       "browser.toolbars.bookmarks.visibility" = lock "always";
-      "extensions.activeThemeID" = default lainTheme;
+      "extensions.activeThemeID" = default "firefox-compact-dark@mozilla.org"; # recoloured by userChrome.css
 
       # sidebar: Sidebery open, Firefox's own launcher hidden
       "sidebar.visibility" = default "hide-on-close";
@@ -140,7 +144,8 @@ let
     };
   };
 
-  # Firefox rejects font.* in policies, so these go in a system prefs file
+  # Firefox rejects font.* in policies, so these go in a system prefs file.
+  # Not the desktop's pixel font: pages use any size, and it only suits a few.
   fontPrefs = pkgs.writeText "firefox-fonts.js" ''
     pref("font.name.monospace.x-western", "JetBrainsMono Nerd Font", locked);
     pref("font.name.sans-serif.x-western", "JetBrainsMono Nerd Font", locked);
@@ -157,13 +162,13 @@ in
     for profileDir in /home/swiftie/.var/app/org.mozilla.firefox/config/mozilla/firefox/*.default*; do
       if [ -d "$profileDir" ]; then
         install -d -o swiftie -g users -m 0755 "$profileDir/chrome"
-        install -o swiftie -g users -m 0644 ${./firefox/userChrome.css} "$profileDir/chrome/userChrome.css"
-        install -o swiftie -g users -m 0644 ${./firefox/userContent.css} "$profileDir/chrome/userContent.css"
+        install -o swiftie -g users -m 0644 ${css "userChrome.css"} "$profileDir/chrome/userChrome.css"
+        install -o swiftie -g users -m 0644 ${css "userContent.css"} "$profileDir/chrome/userContent.css"
       fi
     done
 
     if [ -d /home/swiftie/.var/app/org.mozilla.firefox/config ]; then
-      install -o swiftie -g users -m 0644 ${./firefox/sidebery-sidebar.css} /home/swiftie/.var/app/org.mozilla.firefox/config/sidebery-sidebar.css
+      install -o swiftie -g users -m 0644 ${css "sidebery-sidebar.css"} /home/swiftie/.var/app/org.mozilla.firefox/config/sidebery-sidebar.css
     fi
   '';
 }
